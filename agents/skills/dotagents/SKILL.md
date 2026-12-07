@@ -1,6 +1,6 @@
 ---
 name: dotagents
-description: "How the shared agent setup works and how to sync it - the .agents hubs that Claude Code, Codex, Antigravity and Zed all read, the pointers into them, and the dotagents repo that mirrors them to GitHub. Use when the user says dotagents, asks to sync or publish agent config, or when adding or moving a shared rule, skill, workspace or agent pointer."
+description: "How the shared agent setup works and how to sync it - the .agents hubs that Claude Code, Codex and Antigravity all read, the pointers into them, and the dotagents repo that mirrors them to GitHub. Use when the user says dotagents, asks to sync or publish agent config, or when adding or moving a shared rule, skill, workspace or agent pointer."
 ---
 
 # dotagents
@@ -23,7 +23,6 @@ How each agent reaches a hub:
 | Claude Code | `~/.claude/CLAUDE.md` holds `@~/.agents/AGENTS.md` | `~/.claude/skills` is a junction | `CLAUDE.md` holds `@AGENTS.md` | `.claude/skills` is a junction |
 | Codex | `~/.codex/AGENTS.md` is a hard link | reads `~/.agents/skills` | reads `AGENTS.md` from the repo root down | reads `.agents/skills` up to the repo root |
 | Antigravity | `~/.gemini/AGENTS.md` is a hard link | `~/.gemini/config/skills` is a junction | reads `AGENTS.md` up to the repo root | reads `.agents/skills` up to the repo root |
-| Zed | `%APPDATA%\Zed\AGENTS.md` is a hard link | reads `~/.agents/skills` | | |
 
 Codex and Antigravity stop at a repository's root, so they do not load a workspace's `AGENTS.md` or
 `.agents/skills` from inside one of its repositories. The global rules tell every agent to read

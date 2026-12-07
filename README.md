@@ -1,4 +1,4 @@
-<p align="center"><img src=".images/banner.png" width="900" alt="dotagents: one set of rules and skills for every coding agent. A central ~/.agents hub joined to Claude Code, Codex, Antigravity and Zed."></p>
+<p align="center"><img src=".images/banner.png" width="900" alt="dotagents: one set of rules and skills for every coding agent. A central ~/.agents hub joined to Claude Code, Codex and Antigravity."></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
@@ -7,8 +7,8 @@
 </p>
 
 Every coding agent wants its own rules file and its own skills folder: `CLAUDE.md` and
-`~/.claude/skills`, `~/.codex/AGENTS.md`, `~/.gemini/AGENTS.md`, Zed's `AGENTS.md`. Copies drift,
-one agent quietly runs with no rules at all, and a new machine means rebuilding all of it by hand.
+`~/.claude/skills`, `~/.codex/AGENTS.md`, `~/.gemini/AGENTS.md`. Copies drift, one agent quietly
+runs with no rules at all, and a new machine means rebuilding all of it by hand.
 
 dotagents keeps **one hub** of rules and skills that every agent reads through pointers, and a
 PowerShell script that mirrors the hub to a private GitHub repo, pulls changes from other machines
@@ -16,7 +16,7 @@ and rebuilds everything on a fresh install. It also gives agents a way to hand w
 
 ## How it works
 
-<p align="center"><img src=".images/architecture.png" width="900" alt="Claude Code, Codex, Antigravity and Zed each point into ~/.agents through an import, hard links or junctions. sync.ps1 mirrors ~/.agents to ~/dotagents, a private GitHub repo. Each workspace has its own hub: AGENTS.md and a .agents folder above its repositories."></p>
+<p align="center"><img src=".images/architecture.png" width="900" alt="Claude Code, Codex and Antigravity each point into ~/.agents through an import, hard links or junctions. sync.ps1 mirrors ~/.agents to ~/dotagents, a private GitHub repo. Each workspace has its own hub: AGENTS.md and a .agents folder above its repositories."></p>
 
 Each scope has one hub. A rule or skill is written once and every agent has it at once; nothing is
 copied between agents.
@@ -31,7 +31,6 @@ copied between agents.
 | Claude Code | `~/.claude/CLAUDE.md` holds `@~/.agents/AGENTS.md` | `~/.claude/skills` is a junction | `.claude/skills` is a junction to `.agents/skills` |
 | Codex | `~/.codex/AGENTS.md` is a hard link | reads `~/.agents/skills` | reads `.agents/skills` |
 | Antigravity | `~/.gemini/AGENTS.md` is a hard link | `~/.gemini/config/skills` is a junction | reads `.agents/skills` |
-| Zed | `%APPDATA%\Zed\AGENTS.md` is a hard link | reads `~/.agents/skills` | |
 
 A workspace is a folder that holds several repositories, such as everything for one employer or one
 organisation. Its `AGENTS.md` and `.agents` sit above the repositories, so plans and task records
@@ -75,8 +74,8 @@ Needs Windows 11, Git, the GitHub CLI (`gh`), PowerShell 7 and at least one of t
    organisation. Run every command below in PowerShell 7 (`pwsh`), whose default execution policy
    runs these scripts.
 
-2. **Start each agent once, then close it.** This creates `~/.claude`, `~/.codex`, `~/.gemini` and
-   `%APPDATA%\Zed`. An agent that is not installed is skipped.
+2. **Start each agent once, then close it.** This creates `~/.claude`, `~/.codex` and `~/.gemini`.
+   An agent that is not installed is skipped.
 
 3. **List your workspaces** in `dotagents.config.psd1`, and rename `workspaces\example` to match
    the first one. A workspace that does not exist yet is created from that folder in the next step.

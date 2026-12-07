@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">dotagents — One set of rules and skills for every coding agent.</title>
-  <desc id="banner-desc">Hero banner for dotagents showing a central ~/.agents hub connected to Claude Code, Codex, Antigravity, and Zed.</desc>
+  <desc id="banner-desc">Hero banner for dotagents showing a central ~/.agents hub connected to Claude Code, Codex, and Antigravity.</desc>
   <defs>
     <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="0.9" fill="#282830" />
@@ -32,8 +32,7 @@
     <g fill="none" stroke="#282830" stroke-width="1.5" stroke-linecap="round">
       <path d="M 758 100 H 856 Q 868 100 868 112 V 172" />
       <path d="M 1054 100 H 956 Q 944 100 944 112 V 172" />
-      <path d="M 758 300 H 856 Q 868 300 868 288 V 228" />
-      <path d="M 1054 300 H 956 Q 944 300 944 288 V 228" />
+      <path d="M 906 228 V 278" />
     </g>
 
     <g>
@@ -43,11 +42,8 @@
       <rect x="1054" y="78" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
       <text x="1132" y="105" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Codex</text>
 
-      <rect x="602" y="278" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
-      <text x="680" y="305" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Antigravity</text>
-
-      <rect x="1054" y="278" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
-      <text x="1132" y="305" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Zed</text>
+      <rect x="828" y="278" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
+      <text x="906" y="305" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Antigravity</text>
     </g>
 
     <g>
@@ -58,13 +54,11 @@
     <g>
       <circle cx="758" cy="100" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
       <circle cx="1054" cy="100" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
-      <circle cx="758" cy="300" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
-      <circle cx="1054" cy="300" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
+      <circle cx="906" cy="278" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
 
       <circle cx="868" cy="172" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
       <circle cx="944" cy="172" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
-      <circle cx="868" cy="228" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
-      <circle cx="944" cy="228" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
+      <circle cx="906" cy="228" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
     </g>
   </g>
 </svg>

@@ -7,14 +7,12 @@ $agentsHome = Join-Path $HOME '.agents'
 $claudeHome = Join-Path $HOME '.claude'
 $codexHome = Join-Path $HOME '.codex'
 $geminiHome = Join-Path $HOME '.gemini'
-$zedHome = Join-Path $env:APPDATA 'Zed'
 
 $sharedLinks = @(
     @{ AgentHome = $claudeHome; Link = "$claudeHome\skills";          Target = "$agentsHome\skills" }
     @{ AgentHome = $codexHome;  Link = "$codexHome\AGENTS.md";        Target = "$agentsHome\AGENTS.md" }
     @{ AgentHome = $geminiHome; Link = "$geminiHome\AGENTS.md";       Target = "$agentsHome\AGENTS.md" }
     @{ AgentHome = $geminiHome; Link = "$geminiHome\config\skills";   Target = "$agentsHome\skills" }
-    @{ AgentHome = $zedHome;    Link = "$zedHome\AGENTS.md";          Target = "$agentsHome\AGENTS.md" }
 )
 
 $trackedPaths = @(

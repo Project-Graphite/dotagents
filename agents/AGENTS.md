@@ -1,7 +1,7 @@
 # Universal rules
 
 These rules apply to every project, repository and task, for every coding agent the user runs:
-Claude Code, Codex, Antigravity and Zed. A repository's own `AGENTS.md` adds to them; the closer
+Claude Code, Codex and Antigravity. A repository's own `AGENTS.md` adds to them; the closer
 file wins when guidance conflicts.
 
 # About the user
@@ -213,8 +213,8 @@ Every agent shares one setup. Each scope has one hub that every agent reads, and
 folder holds only pointers into it.
 
 - Global rules live only in `~/.agents/AGENTS.md`. `~/.claude/CLAUDE.md` imports it;
-  `~/.codex/AGENTS.md`, `~/.gemini/AGENTS.md` and Zed's `AGENTS.md` are hard links to it. Edit the
-  hub file, never a pointer.
+  `~/.codex/AGENTS.md` and `~/.gemini/AGENTS.md` are hard links to it. Edit the hub file, never a
+  pointer.
 - Global skills live only in `~/.agents/skills`, one folder per skill with a `SKILL.md` that has
   `name` and `description` frontmatter. Every agent loads that folder; `~/.claude/skills` is a
   junction to it.
