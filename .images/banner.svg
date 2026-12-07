@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">dotagents — One set of rules and skills for every coding agent.</title>
+  <desc id="banner-desc">Hero banner for dotagents showing a central ~/.agents hub connected to Claude Code, Codex, Antigravity, and Zed.</desc>
+  <defs>
+    <pattern id="grid-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#282830" />
+    </pattern>
+    <radialGradient id="hub-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1279" height="399" rx="14" fill="#0B0B0D" stroke="#282830" stroke-width="1" />
+
+  <g>
+    <circle cx="81.5" cy="176.5" r="5.5" fill="#22D3EE" />
+    <text x="96" y="182" font-family="Segoe UI, system-ui, sans-serif" font-size="60" font-weight="600" letter-spacing="-1.5" fill="#EFEFF2">dotagents</text>
+    <text x="76" y="228" font-family="Segoe UI, system-ui, sans-serif" font-size="19.5" font-weight="400" fill="#9495A0">
+      <tspan x="76" dy="0">One set of rules and skills</tspan>
+      <tspan x="76" dy="28">for every coding agent.</tspan>
+    </text>
+  </g>
+
+  <line x1="540" y1="68" x2="540" y2="332" stroke="#282830" stroke-width="1" />
+
+  <g>
+    <rect x="576" y="44" width="660" height="312" rx="12" fill="url(#grid-dots)" opacity="0.65" />
+    <circle cx="906" cy="200" r="144" fill="url(#hub-glow)" />
+
+    <g fill="none" stroke="#282830" stroke-width="1.5" stroke-linecap="round">
+      <path d="M 758 100 H 856 Q 868 100 868 112 V 172" />
+      <path d="M 1054 100 H 956 Q 944 100 944 112 V 172" />
+      <path d="M 758 300 H 856 Q 868 300 868 288 V 228" />
+      <path d="M 1054 300 H 956 Q 944 300 944 288 V 228" />
+    </g>
+
+    <g>
+      <rect x="602" y="78" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
+      <text x="680" y="105" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Claude Code</text>
+
+      <rect x="1054" y="78" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
+      <text x="1132" y="105" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Codex</text>
+
+      <rect x="602" y="278" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
+      <text x="680" y="305" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Antigravity</text>
+
+      <rect x="1054" y="278" width="156" height="44" rx="10" fill="#141418" stroke="#282830" stroke-width="1.25" />
+      <text x="1132" y="305" font-family="Segoe UI, system-ui, sans-serif" font-size="14.5" font-weight="500" fill="#EFEFF2" text-anchor="middle">Zed</text>
+    </g>
+
+    <g>
+      <rect x="818" y="172" width="176" height="56" rx="12" fill="#1D1D24" stroke="#22D3EE" stroke-width="1.5" />
+      <text x="906" y="206" font-family="Consolas, monospace" font-size="18" font-weight="600" fill="#EFEFF2" text-anchor="middle">~/.agents</text>
+    </g>
+
+    <g>
+      <circle cx="758" cy="100" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
+      <circle cx="1054" cy="100" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
+      <circle cx="758" cy="300" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
+      <circle cx="1054" cy="300" r="2.75" fill="#0B0B0D" stroke="#9495A0" stroke-width="1.25" />
+
+      <circle cx="868" cy="172" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
+      <circle cx="944" cy="172" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
+      <circle cx="868" cy="228" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
+      <circle cx="944" cy="228" r="3" fill="#0B0B0D" stroke="#22D3EE" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+            "args": [
+              "-NoProfile",
+              "-File",
+              "C:\\Users\\<you>\\.claude\\scripts\\Sync-ClaudeAccounts.ps1"
+            ],
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "autoMemoryEnabled": false
+}

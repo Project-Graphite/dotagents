@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="420" fill="#0B0B0D"/>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="40" y="40" fill="#9495A0" font-size="13" letter-spacing="1.5">WHAT ONE RUN OF sync.ps1 DOES</text>
+
+    <rect x="40" y="64" width="210" height="150" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="60" y="98" fill="#22D3EE" font-size="15" font-family="Consolas, monospace">1  repair</text>
+    <text x="60" y="126" fill="#EFEFF2" font-size="14">Relink every pointer.</text>
+    <text x="60" y="148" fill="#9495A0" font-size="12.5">A hard link a tool replaced</text>
+    <text x="60" y="166" fill="#9495A0" font-size="12.5">is merged into the hub</text>
+    <text x="60" y="184" fill="#9495A0" font-size="12.5">(newest wins) and relinked.</text>
+
+    <rect x="280" y="64" width="210" height="150" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="300" y="98" fill="#22D3EE" font-size="15" font-family="Consolas, monospace">2  mirror</text>
+    <text x="300" y="126" fill="#EFEFF2" font-size="14">Copy each real path</text>
+    <text x="300" y="148" fill="#9495A0" font-size="12.5">into its repo folder.</text>
+    <text x="300" y="166" fill="#9495A0" font-size="12.5">Stops if a source root is</text>
+    <text x="300" y="184" fill="#9495A0" font-size="12.5">missing, so nothing is lost.</text>
+
+    <rect x="520" y="64" width="210" height="150" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="540" y="98" fill="#22D3EE" font-size="15" font-family="Consolas, monospace">3  receive</text>
+    <text x="540" y="126" fill="#EFEFF2" font-size="14">Pull from GitHub.</text>
+    <text x="540" y="148" fill="#9495A0" font-size="12.5">Files other machines changed</text>
+    <text x="540" y="166" fill="#9495A0" font-size="12.5">under agents\ and workspaces\</text>
+    <text x="540" y="184" fill="#9495A0" font-size="12.5">are written back in place.</text>
+
+    <rect x="760" y="64" width="200" height="150" rx="14" fill="#1D1D24" stroke="#22D3EE" stroke-width="1.5"/>
+    <text x="780" y="98" fill="#22D3EE" font-size="15" font-family="Consolas, monospace">4  -Publish</text>
+    <text x="780" y="126" fill="#EFEFF2" font-size="14">Commit and push.</text>
+    <text x="780" y="148" fill="#9495A0" font-size="12.5">Only when asked, after</text>
+    <text x="780" y="166" fill="#9495A0" font-size="12.5">reading the status and</text>
+    <text x="780" y="184" fill="#9495A0" font-size="12.5">scanning for secrets.</text>
+  </g>
+
+  <g fill="none" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M252 139 L276 139"/>
+    <path d="M492 139 L516 139"/>
+    <path d="M732 139 L756 139"/>
+  </g>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="40" y="264" fill="#9495A0" font-size="13" letter-spacing="1.5">OTHER MODES</text>
+
+    <rect x="40" y="282" width="450" height="98" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="60" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-LinkOnly</text>
+    <text x="60" y="340" fill="#9495A0" font-size="12.5">Step 1 only, no copying and no network. Every agent</text>
+    <text x="60" y="358" fill="#9495A0" font-size="12.5">runs it from a session-start hook.</text>
+
+    <rect x="510" y="282" width="450" height="98" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="530" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-Restore</text>
+    <text x="530" y="340" fill="#9495A0" font-size="12.5">New machine only: write every tracked file from the repo</text>
+    <text x="530" y="358" fill="#9495A0" font-size="12.5">to its real location, then create the pointers.</text>
+  </g>
+</svg>

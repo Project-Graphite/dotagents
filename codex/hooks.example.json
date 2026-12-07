@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"& (Join-Path $HOME 'dotagents\\sync.ps1') -LinkOnly\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

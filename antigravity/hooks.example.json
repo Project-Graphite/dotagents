@@ -1,0 +1,10 @@
+{
+  "dotagents-link-sync": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\dotagents\\sync.ps1\" -LinkOnly >nul & echo {}"
+      }
+    ]
+  }
+}

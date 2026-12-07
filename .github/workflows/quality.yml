@@ -1,0 +1,52 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality
+    runs-on: windows-2025
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            foreach ($parseError in $errors) {
+              Write-Output "::error file=$($_.FullName),line=$($parseError.Extent.StartLineNumber)::$($parseError.Message)"
+              $failed = $true
+            }
+          }
+          Import-PowerShellDataFile dotagents.config.psd1 | Out-Null
+          if ($failed) { exit 1 }
+
+      - name: Validate skills
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem agents/skills/*, workspaces/*/.agents/skills/* -Directory | ForEach-Object {
+            $skill = Join-Path $_.FullName 'SKILL.md'
+            $text = if (Test-Path $skill) { Get-Content $skill -Raw } else { '' }
+            $frontmatter = [regex]::Match($text, '(?s)^---\r?\n(.*?)\r?\n---')
+            $name = [regex]::Match($frontmatter.Groups[1].Value, '(?m)^name:\s*"?([^"\r\n]+)"?\s*$').Groups[1].Value
+            if (-not $frontmatter.Success -or $name -ne $_.Name -or $frontmatter.Groups[1].Value -notmatch '(?m)^description:\s*\S') {
+              Write-Output "::error file=$skill::needs frontmatter with name '$($_.Name)' and a description"
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+  secrets:
+    name: secrets
+    uses: project-graphite/actions/.github/workflows/reusable-gitleaks.yml@main

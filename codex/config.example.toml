@@ -1,0 +1,8 @@
+project_doc_fallback_filenames = ["CLAUDE.md"]
+developer_instructions = '''
+When working inside a repository under a workspace root listed in ~/.agents/AGENTS.md, read that workspace's AGENTS.md if it exists, look for relevant skills under the workspace root's .agents/skills, and follow the workspace guidance alongside the repository guidance.
+'''
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]

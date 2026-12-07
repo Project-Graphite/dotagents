@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9495A0"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#0B0B0D"/>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="40" y="38" fill="#9495A0" font-size="13" letter-spacing="1.5">AGENTS · POINTERS ONLY</text>
+    <text x="420" y="38" fill="#9495A0" font-size="13" letter-spacing="1.5">GLOBAL HUB</text>
+    <text x="720" y="38" fill="#9495A0" font-size="13" letter-spacing="1.5">MIRROR</text>
+  </g>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="40" y="56" width="270" height="84" rx="12" fill="#141418" stroke="#282830"/>
+    <text x="60" y="86" fill="#EFEFF2" font-size="17" font-weight="600">Claude Code</text>
+    <text x="60" y="110" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">CLAUDE.md      @import</text>
+    <text x="60" y="128" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">skills\        junction</text>
+
+    <rect x="40" y="156" width="270" height="84" rx="12" fill="#141418" stroke="#282830"/>
+    <text x="60" y="186" fill="#EFEFF2" font-size="17" font-weight="600">Codex</text>
+    <text x="60" y="210" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">AGENTS.md      hard link</text>
+    <text x="60" y="228" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">skills         read in place</text>
+
+    <rect x="40" y="256" width="270" height="84" rx="12" fill="#141418" stroke="#282830"/>
+    <text x="60" y="286" fill="#EFEFF2" font-size="17" font-weight="600">Antigravity</text>
+    <text x="60" y="310" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">AGENTS.md      hard link</text>
+    <text x="60" y="328" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">config\skills\ junction</text>
+
+    <rect x="40" y="356" width="270" height="84" rx="12" fill="#141418" stroke="#282830"/>
+    <text x="60" y="386" fill="#EFEFF2" font-size="17" font-weight="600">Zed</text>
+    <text x="60" y="410" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">AGENTS.md      hard link</text>
+    <text x="60" y="428" fill="#9495A0" font-size="12.5" font-family="Consolas, monospace">skills         read in place</text>
+  </g>
+
+  <g fill="none" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M310 98 C 365 98, 365 200, 418 200"/>
+    <path d="M310 198 C 360 198, 360 225, 418 225"/>
+    <path d="M310 298 C 360 298, 360 265, 418 265"/>
+    <path d="M310 398 C 365 398, 365 290, 418 290"/>
+  </g>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="420" y="160" width="220" height="150" rx="14" fill="#1D1D24" stroke="#22D3EE" stroke-width="1.5"/>
+    <text x="440" y="196" fill="#22D3EE" font-size="20" font-family="Consolas, monospace">~/.agents</text>
+    <text x="440" y="232" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">AGENTS.md</text>
+    <text x="440" y="250" fill="#9495A0" font-size="12.5">every rule, written once</text>
+    <text x="440" y="278" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">skills\</text>
+    <text x="440" y="296" fill="#9495A0" font-size="12.5">one folder per skill</text>
+  </g>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <rect x="720" y="160" width="240" height="150" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="740" y="196" fill="#EFEFF2" font-size="20" font-family="Consolas, monospace">~/dotagents</text>
+    <text x="740" y="222" fill="#9495A0" font-size="12.5">agents\  workspaces\</text>
+    <text x="740" y="240" fill="#9495A0" font-size="12.5">claude\  codex\  antigravity\</text>
+    <rect x="740" y="258" width="200" height="34" rx="8" fill="#0B0B0D" stroke="#282830"/>
+    <text x="840" y="280" fill="#EFEFF2" font-size="13" text-anchor="middle">private GitHub repo</text>
+  </g>
+
+  <g fill="none" stroke-width="1.5">
+    <path d="M642 222 L718 222" stroke="#22D3EE" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <text x="680" y="212" fill="#22D3EE" font-size="12.5" font-family="Consolas, monospace" text-anchor="middle">sync.ps1</text>
+
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="420" y="378" fill="#9495A0" font-size="13" letter-spacing="1.5">EACH WORKSPACE HUB</text>
+    <rect x="420" y="392" width="540" height="128" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="440" y="426" fill="#EFEFF2" font-size="17" font-family="Consolas, monospace">&lt;workspace&gt;\</text>
+    <text x="440" y="454" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">AGENTS.md</text>
+    <text x="560" y="454" fill="#9495A0" font-size="12.5">rules for every repository below</text>
+    <text x="440" y="478" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">.agents\</text>
+    <text x="560" y="478" fill="#9495A0" font-size="12.5">skills  .Plans  .Tasks  .Reports</text>
+    <text x="440" y="502" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">repos\</text>
+    <text x="560" y="502" fill="#9495A0" font-size="12.5">your code; agents read the hub above them</text>
+  </g>
+  <path d="M840 312 L840 390" fill="none" stroke="#9495A0" stroke-width="1.5" stroke-dasharray="4 4" marker-start="url(#arrow-muted)" marker-end="url(#arrow-muted)"/>
+</svg>
