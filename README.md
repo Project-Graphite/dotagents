@@ -1,78 +1,52 @@
 <p align="center"><img src=".images/banner.png" width="900" alt="dotagents: one set of rules and skills for every coding agent. A central ~/.agents hub joined to Claude Code, Codex and Antigravity."></p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
-  <img src="https://img.shields.io/badge/Windows-11-0078D4" alt="Windows 11">
-  <img src="https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE" alt="PowerShell 5.1 and 7">
-</p>
+# dotagents
 
-Every coding agent wants its own rules file and its own skills folder: `CLAUDE.md` and
-`~/.claude/skills`, `~/.codex/AGENTS.md`, `~/.gemini/AGENTS.md`. Copies drift, one agent quietly
-runs with no rules at all, and a new machine means rebuilding all of it by hand.
+One set of rules and skills for Claude Code, Codex and Antigravity on Windows. You write each rule
+or skill once, every agent reads it, and a PowerShell script backs it all up to a private GitHub
+repository and rebuilds it on a new machine.
 
-dotagents keeps **one hub** of rules and skills that every agent reads through pointers, and a
-PowerShell script that mirrors the hub to a private GitHub repo, pulls changes from other machines
-and rebuilds everything on a fresh install. It also gives agents a way to hand work to each other.
+Without it, every agent wants its own rules file and skills folder. Copies drift, one agent quietly
+runs with no rules, and a new machine means starting over.
+
+## What it does
+
+- Keeps **one hub** of rules (`AGENTS.md`) and skills (one folder each) that every agent reads
+  through pointers: an import, hard links or junctions.
+- Keeps a hub per **workspace**, a folder that holds several repositories, so plans and task records
+  that span them have one home.
+- Mirrors the hubs to a private GitHub repository, pulls changes from your other machines and
+  rebuilds everything after a reinstall.
+- Lets agents hand work to each other and read each other's past sessions.
+- Ships starter rules, saved-command skills and an example workspace.
 
 ## How it works
 
 <p align="center"><img src=".images/architecture.png" width="900" alt="Claude Code, Codex and Antigravity each point into ~/.agents through an import, hard links or junctions. sync.ps1 mirrors ~/.agents to ~/dotagents, a private GitHub repo. Each workspace has its own hub: AGENTS.md and a .agents folder above its repositories."></p>
 
-Each scope has one hub. A rule or skill is written once and every agent has it at once; nothing is
-copied between agents.
-
-| Scope | Rules | Skills and records |
+| Agent | Global rules | Global skills |
 | --- | --- | --- |
-| Global | `~/.agents/AGENTS.md` | `~/.agents/skills` |
-| Each workspace | `<workspace>\AGENTS.md` | `<workspace>\.agents` |
+| Claude Code | `~/.claude/CLAUDE.md` holds `@~/.agents/AGENTS.md` | `~/.claude/skills` is a junction |
+| Codex | `~/.codex/AGENTS.md` is a hard link | reads `~/.agents/skills` |
+| Antigravity | `~/.gemini/AGENTS.md` is a hard link | `~/.gemini/config/skills` is a junction |
 
-| Agent | Global rules | Global skills | Workspace skills |
-| --- | --- | --- | --- |
-| Claude Code | `~/.claude/CLAUDE.md` holds `@~/.agents/AGENTS.md` | `~/.claude/skills` is a junction | `.claude/skills` is a junction to `.agents/skills` |
-| Codex | `~/.codex/AGENTS.md` is a hard link | reads `~/.agents/skills` | reads `.agents/skills` |
-| Antigravity | `~/.gemini/AGENTS.md` is a hard link | `~/.gemini/config/skills` is a junction | reads `.agents/skills` |
-
-A workspace is a folder that holds several repositories, such as everything for one employer or one
-organisation. Its `AGENTS.md` and `.agents` sit above the repositories, so plans and task records
-that span several repositories have one home and never get committed into one of them by accident.
-
-## What is in the repo
-
-| Path | What it is |
-| --- | --- |
-| [`sync.ps1`](sync.ps1) | The whole mechanism: pointers, mirror, two-way sync, restore |
-| [`dotagents.config.psd1`](dotagents.config.psd1) | Your workspaces and the third-party skills to keep out of the repo |
-| [`agents/AGENTS.md`](agents/AGENTS.md) | Global rules for every agent: scope, review, verification, safety with production, secrets and data |
-| [`agents/skills/`](agents/skills) | Global skills, listed below |
-| [`workspaces/example/`](workspaces/example) | A workspace hub: rules, a saved-commands skill, a plan and a task record |
-| [`claude/`](claude) | `CLAUDE.md`, the session-start hook and the scripts for several Claude Code accounts |
-| [`codex/`](codex), [`antigravity/`](antigravity) | Config and hook templates, and setup notes |
-
-| Skill | What it does |
-| --- | --- |
-| [`dotagents`](agents/skills/dotagents/SKILL.md) | Teaches every agent how this setup works and how to sync and publish it |
-| [`delegate`](agents/skills/delegate/SKILL.md) | Hands a job to Codex, Antigravity or another Claude account, and reads any agent's past sessions |
-| [`backup`](agents/skills/backup/SKILL.md) | Zips a folder the repo does not mirror onto the repo's private GitHub releases, and restores it |
-| [`claude-accounts`](agents/skills/claude-accounts/SKILL.md) | Runs Claude Code under several logins that share one configuration |
-| [`presentations`](agents/skills/presentations/SKILL.md) | Builds, renders, diffs and checks a python-pptx deck without overwriting the user's PowerPoint edits |
-| [`documents`](agents/skills/documents/SKILL.md) | HTML to PDF, SVG to PNG and HTML to DOCX |
-| [`git`](agents/skills/git/SKILL.md), [`kubectl`](agents/skills/kubectl/SKILL.md), [`typescript`](agents/skills/typescript/SKILL.md), [`vscode`](agents/skills/vscode/SKILL.md), [`disk-cleanup`](agents/skills/disk-cleanup/SKILL.md), [`windows-power`](agents/skills/windows-power/SKILL.md) | Saved commands: one topic each, one line per command. Agents add to them when a command proves worth repeating |
+Codex and Antigravity stop looking at a repository's root, so the global rules tell them to read
+the workspace's `AGENTS.md` and `.agents/skills` above it.
 
 ## Set it up
 
 Needs Windows 11, Git, the GitHub CLI (`gh`), PowerShell 7 and at least one of the agents.
 
 1. **Make your own private copy.** Select **Use this template** on GitHub and create a **private**
-   repository. It will hold your rules, plans and task records, so do not make it public. Clone it
-   to your home folder; the hooks expect it at `~/dotagents`.
+   repository, since it will hold your rules, plans and task records. Clone it to `~/dotagents`;
+   the hooks expect it there.
 
    ```powershell
    git clone https://github.com/<you>/dotagents "$HOME\dotagents"
    ```
 
-   Delete `.github` and `.graphite.yml` from your copy; they belong to this repository's
-   organisation. Run every command below in PowerShell 7 (`pwsh`), whose default execution policy
-   runs these scripts.
+   Delete the `.github` folder from your copy; it belongs to this repository. Run every command
+   below in PowerShell 7 (`pwsh`).
 
 2. **Start each agent once, then close it.** This creates `~/.claude`, `~/.codex` and `~/.gemini`.
    An agent that is not installed is skipped.
@@ -87,18 +61,16 @@ Needs Windows 11, Git, the GitHub CLI (`gh`), PowerShell 7 and at least one of t
    ```
 
 4. **Keep what you have.** The next step overwrites `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md`,
-   the skills of the same name and each workspace's `AGENTS.md`. Move existing rules into
-   `agents\AGENTS.md` and existing skills into `agents\skills` in the repo first, then delete the
-   old `~/.claude/skills` and `~/.gemini/config/skills` folders so they can become junctions.
+   skills of the same name and each workspace's `AGENTS.md`. Move your existing rules into
+   `agents\AGENTS.md` and your skills into `agents\skills` in the repo first, then delete the old
+   `~/.claude/skills` and `~/.gemini/config/skills` folders so they can become junctions.
 
-5. **Restore and link.**
+5. **Restore and link.** This writes every file from the repo to its real location and prints a
+   `Linked` line per pointer.
 
    ```powershell
    & "$HOME\dotagents\sync.ps1" -Restore
    ```
-
-   It writes every file from the repo to its real location and prints one `Linked` line per
-   pointer.
 
 6. **Add the session-start hooks** that repair the pointers: merge
    [`claude/settings.example.json`](claude/settings.example.json),
@@ -125,8 +97,8 @@ On a second machine, or after a reinstall, run steps 1, 2, 5 and 6 only.
 | The same, then commit and push | `& "$HOME\dotagents\sync.ps1" -Publish "message"` |
 | Repair the pointers after editing the rules | `& "$HOME\dotagents\sync.ps1" -LinkOnly` |
 
-Or ask any agent to "sync dotagents": the `dotagents` skill runs the sync, reads the status, scans
-the changes for secrets and publishes.
+You can also ask any agent to "sync dotagents": the `dotagents` skill runs the sync, reads the
+status, scans the changes for secrets and publishes.
 
 - **A new rule** goes in `~/.agents/AGENTS.md`, or in a workspace's `AGENTS.md` when it only holds
   there.
@@ -139,37 +111,48 @@ the changes for secrets and publishes.
 <p align="center"><img src=".images/delegate.png" width="900" alt="Any agent session writes a prompt file and runs Invoke-Agent.ps1, which starts Codex, Antigravity or Claude Code headless, read-only unless -AllowEdits, and returns the answer with a session id. Get-AgentSession.ps1 lists and reads every agent's transcripts."></p>
 
 The `delegate` skill lets any agent hand a job to another one as a headless session: a second
-opinion from Codex, a design pass from Antigravity, or a long job on a second Claude account's
-usage. Jobs are read-only unless the user asks for edits, cannot delegate again, and come back with
-a session id for follow-ups. The same skill reads every agent's transcripts, so "continue what
-Codex was doing" works from any agent.
+opinion from Codex, a design pass from Antigravity, or a long job on a second Claude account. Jobs
+are read-only unless the user asks for edits, cannot delegate again, and come back with a session id
+for follow-ups. The same skill reads every agent's transcripts, so "continue what Codex was doing"
+works from any agent.
 
-## Why it is built this way
+## What is in the repo
 
-- **Hard links and junctions, not symbolic links.** Windows needs administrator rights for
-  symbolic links. Folders become junctions, single files hard links.
-- **Every session repairs the pointers.** Some tools save a file by replacing it, which breaks a
-  hard link. `-LinkOnly` writes the newest copy into the hub and links again, and each agent runs
-  it from a session-start hook.
-- **Rules tell agents to read up to the workspace root.** Codex and Antigravity stop looking at a
-  repository's root, so on their own they never see the workspace's `AGENTS.md` and skills.
-- **The sync refuses to run when a source folder is missing.** A mirror of a missing folder would
-  be deleted and pushed.
-- **Backups go to releases of a private repo only.** Large folders stay out of git history, and
-  the script refuses a public repo, whose release files anyone can download.
-- **Delegated jobs are read-only and cannot delegate.** A hand-off cannot change files by surprise
-  or loop between agents.
+| Path | What it is |
+| --- | --- |
+| [`sync.ps1`](sync.ps1) | The whole mechanism: pointers, mirror, two-way sync, restore |
+| [`dotagents.config.psd1`](dotagents.config.psd1) | Your workspaces and the third-party skills to keep out of the repo |
+| [`agents/`](agents) | Global rules (`AGENTS.md`) and skills |
+| [`workspaces/example/`](workspaces/example) | A workspace hub: rules, a saved-commands skill, a plan and a task record |
+| [`claude/`](claude) | `CLAUDE.md`, the session-start hook and the scripts for several Claude Code accounts |
+| [`codex/`](codex), [`antigravity/`](antigravity) | Config and hook templates, and setup notes |
+
+| Skill | What it does |
+| --- | --- |
+| [`dotagents`](agents/skills/dotagents/SKILL.md) | Teaches every agent how this setup works and how to sync and publish it |
+| [`delegate`](agents/skills/delegate/SKILL.md) | Hands a job to Codex, Antigravity or another Claude account, and reads any agent's past sessions |
+| [`backup`](agents/skills/backup/SKILL.md) | Zips a folder the repo does not mirror onto the repo's private GitHub releases, and restores it |
+| [`claude-accounts`](agents/skills/claude-accounts/SKILL.md) | Runs Claude Code under several logins that share one configuration |
+| [`presentations`](agents/skills/presentations/SKILL.md) | Builds, renders, diffs and checks a python-pptx deck without overwriting the user's PowerPoint edits |
+| [`documents`](agents/skills/documents/SKILL.md) | HTML to PDF, SVG to PNG and HTML to DOCX |
+| [`git`](agents/skills/git/SKILL.md), [`kubectl`](agents/skills/kubectl/SKILL.md), [`typescript`](agents/skills/typescript/SKILL.md), [`vscode`](agents/skills/vscode/SKILL.md), [`disk-cleanup`](agents/skills/disk-cleanup/SKILL.md), [`windows-power`](agents/skills/windows-power/SKILL.md) | Saved commands: one topic each, one line per command |
+
+## Good to know
+
+- **Windows only.** Junctions, hard links, `robocopy` and `fsutil` do the work. Hard links are used
+  because symbolic links need administrator rights.
+- **Hard links can break.** Some tools save a file by replacing it. `-LinkOnly` writes the newest
+  copy into the hub and links again, and each agent runs it from a session-start hook.
+- **Nothing is deleted by mistake.** The sync refuses to run when a source folder is missing,
+  because the mirror of a missing folder would be deleted and pushed.
 - **Credentials stay on the machine.** Logins, `config.toml`, MCP tokens, transcripts, caches and
   `settings.local.json` are never mirrored. `~/.claude/settings.json` is, so keep keys out of its
-  `env` block and put them in `settings.local.json` or environment variables. The `dotagents` skill
-  scans every change for secrets before it publishes.
-
-## Limits
-
-- Windows only: junctions, hard links, `robocopy` and `fsutil` do the work.
-- `Get-AgentSession.ps1` reads each agent's own transcript format, which is undocumented and changes
-  with agent updates.
-- A headless Antigravity session cannot run shell commands or ask for permission.
+  `env` block.
+- **Backups go to a private repository only.** The `backup` script refuses a public one, whose
+  release files anyone can download.
+- **Transcript formats change.** `Get-AgentSession.ps1` reads each agent's own undocumented format
+  and may need an update after an agent update. A headless Antigravity session cannot run shell
+  commands or ask for permission.
 
 ## Licence
 
