@@ -53,6 +53,7 @@ Show-Progress "Delegated to $Agent in $WorkingDirectory`n`n$prompt`n`n----------
 
 $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $env:AGENT_DELEGATED_JOB = '1'
+$env:BEACON_UNATTENDED = '1'
 Push-Location -LiteralPath $WorkingDirectory
 try {
     switch ($Agent) {
@@ -162,6 +163,7 @@ try {
 finally {
     Pop-Location
     $env:AGENT_DELEGATED_JOB = $null
+    $env:BEACON_UNATTENDED = $null
     Show-Progress $finished
 }
 
