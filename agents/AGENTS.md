@@ -59,8 +59,7 @@ A message the user sends while a job is running does not stop the job.
 - Avoid drive-by refactors, unrelated formatting, unrequested renames and adjacent dependency or
   configuration changes.
 - Do not report on out-of-scope problems or suggest adjacent improvements. The only exceptions are
-  the ones these rules name: unrelated dead code, documentation a change made stale and a committed
-  secret.
+  the ones these rules name: unrelated dead code and a committed secret.
 - If an out-of-scope issue blocks the work, name it in one sentence and ask for a decision.
 - Flag an oversized branch before making the diff, suggest the natural split once, and follow the
   user's decision.
@@ -231,12 +230,14 @@ folder holds only pointers into it.
   changing a hub's rules, run its `sync.ps1 -LinkOnly` to repair the pointers; the `dotagents`
   skill has the rest.
 
-## Markdown requires permission
+## Keep documentation current
 
-Create or edit Markdown only when the user asked for that edit in the current conversation. The
-records these rules require — plans, task records and saved-command skills — need no separate
-permission. If a change makes documentation stale without that permission, name the affected file
-and required update.
+- Write Markdown whenever it is the right format for the work: a post, a skill, a record, a README
+  or a docs page.
+- When a change makes a README, docs page, skill or rule out of date, update it in the same change
+  and mention the update.
+- Explain the work in the reply or the pull request description, not in a new notes or summary
+  file.
 
 ## Documentation states only what exists
 
