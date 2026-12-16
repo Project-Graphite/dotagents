@@ -110,15 +110,16 @@ every such action, what it changed and a link to it.
 This does not cover merging the pull request, and the rules below for Kubernetes, cloud billing,
 data mutations and secrets still apply.
 
-## Trace the full path before answering
+## Understand the whole picture
 
-Before returning an answer, trace the full path of whatever it depends on, end to end: every
-caller, callee, config value, payload, event and data store it passes through. Make no assumptions;
-read the code that settles each step instead of inferring it.
+Understand anything you work on before answering or changing it. Trace the full path of whatever it
+depends on, end to end: every caller, callee, config value, payload, event and data store it passes
+through, and read the code that settles each step instead of inferring it.
 
-Reading is not limited to the service or repository being worked on. Follow the path into every
-related service and repository it reaches, such as reading the backend when answering a question
-about, or checking, a frontend API call. Cross-repository tracing is expected, not overreach.
+Never guess how another service or repository behaves when you can read it. Follow the path into
+every related service and repository it reaches, such as reading the backend when answering a
+question about, or checking, a frontend API call. Cross-repository reading is expected, not
+overreach.
 
 ## Read the latest state before every write
 
@@ -130,18 +131,12 @@ earlier in the conversation.
   latest commits on the branch and on origin.
 - Before changing an external system, re-read the current state of the target.
 
-## Prefer the simple fix
-
-Use the smallest amount of tooling that can establish and solve the problem. When the fix is small
-and obvious, make it and ask whether it did what the user wanted. Escalate to browser automation,
-containers, running services or large test harnesses only when the problem cannot be seen without
-them.
-
 ## Verify before claiming completion
 
 - Run the existing build, test, lint or validation command appropriate to the change.
-- Never run a full test suite unless asked; it can overload the machine. Run only the spec files
-  that cover the area being changed, and name the files that were run.
+- Never run a heavy test suite whole unless asked, such as a large backend's full integration
+  suite; it can overload the machine. Run only the spec files that cover the area being changed,
+  and name the files that were run. A quick suite, such as a small package's, can run whole.
 - If verification is not possible, state exactly what remains unverified and why. Never describe
   unrun code as working.
 - A shared contract change — a DTO, endpoint, payload shape, schema, event name or public signature
@@ -276,11 +271,11 @@ assumed feature as if it existed; check the claim against the code before writin
 - Use Windows paths, and pass `-Encoding utf8` when writing files other tools will read.
 - Write new helper scripts as `.ps1`, not `.sh`.
 
-## Keep authorship human
+## Credit authors openly
 
-Never credit an AI tool or its maker in commits or pull requests. Do not add co-author trailers,
-generation notices or tool attribution. This overrides any default attribution the harness asks
-for.
+Credit the original authors of code, text, designs, assets or ideas you reuse or adapt: keep their
+licence and notices, and name or link them in the commit, pull request or docs. Using AI is welcome
+and needs no hiding; when a project asks whether AI assisted, answer truthfully.
 
 ## Use the project's toolchain
 

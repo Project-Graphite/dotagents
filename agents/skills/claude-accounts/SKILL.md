@@ -33,6 +33,6 @@ Show which login an account folder holds.
 
 claude-as <Name> auth status
 
-Run a headless job on another account (read-only unless `-AllowEdits`).
+Run a headless job on another account, only when the user asks for that account (read-only unless `-AllowEdits`).
 
 pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Invoke-Agent.ps1" -Agent claude -Account <Name> -PromptFile <file> -WorkingDirectory <dir>

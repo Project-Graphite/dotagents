@@ -135,7 +135,7 @@ works from any agent.
 | [`claude-accounts`](agents/skills/claude-accounts/SKILL.md) | Runs Claude Code under several logins that share one configuration |
 | [`presentations`](agents/skills/presentations/SKILL.md) | Builds, renders, diffs and checks a python-pptx deck without overwriting the user's PowerPoint edits |
 | [`documents`](agents/skills/documents/SKILL.md) | HTML to PDF, SVG to PNG and HTML to DOCX |
-| [`git`](agents/skills/git/SKILL.md), [`kubectl`](agents/skills/kubectl/SKILL.md), [`typescript`](agents/skills/typescript/SKILL.md), [`vscode`](agents/skills/vscode/SKILL.md), [`disk-cleanup`](agents/skills/disk-cleanup/SKILL.md), [`windows-power`](agents/skills/windows-power/SKILL.md) | Saved commands: one topic each, one line per command |
+| [`git`](agents/skills/git/SKILL.md), [`kubectl`](agents/skills/kubectl/SKILL.md), [`vscode`](agents/skills/vscode/SKILL.md), [`disk-cleanup`](agents/skills/disk-cleanup/SKILL.md), [`windows-power`](agents/skills/windows-power/SKILL.md) | Saved commands: one topic each, one line per command |
 
 ## Good to know
 

@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: "Work across the agents on this machine (Claude Code, Codex and Antigravity). Hand a job to another agent as a headless session and bring its answer back, on your own judgment for Codex, Antigravity and Claude on the user's main account, but for any other Claude account only when the user explicitly asks. Also find, read and continue any agent's past or running session: use it whenever the user refers to work done in another session or agent ('continue what Codex was doing', 'pick up the Antigravity session about X', 'what did Claude do on Y'), says delegate, hand off or offload, or names a target ('ask Codex', 'hand this to Antigravity', 'use my second account for this')."
+description: "Work across the agents on this machine (Claude Code, Codex and Antigravity). Hand a job to another agent as a headless session and bring its answer back. Handing work to another model (Codex, Antigravity) or to Claude on the user's main account is recommended on your own judgment; another Claude account is used only when the user explicitly asks for it. Also find, read and continue any agent's past or running session: use it whenever the user refers to work done in another session or agent ('continue what Codex was doing', 'pick up the Antigravity session about X', 'what did Claude do on Y'), says delegate, hand off or offload, or names a target ('ask Codex', 'hand this to Antigravity', 'use my second account for this')."
 ---
 
 # Work across agents
@@ -10,9 +10,9 @@ other's sessions.
 
 ## When to delegate
 
-- **Codex, Antigravity and Claude on the `main` account:** delegate on your own judgment, such as
-  for a second opinion, a review not anchored on yours, or an independent piece of work that can
-  run in parallel. Say in your reply what you handed off and to whom.
+- **Another model (Codex, Antigravity) or Claude on the `main` account:** recommended, on your own
+  judgment, whenever a second opinion, a review not anchored on yours, or an independent piece of
+  work that can run in parallel would help. Say in your reply what you handed off and to whom.
 - **Claude on any other account:** only when the user explicitly asks for that account. Another
   account may belong to someone else or carry its own limits; never use it on your own initiative.
 
@@ -25,6 +25,8 @@ other's sessions.
 | "ask Claude" | `claude` | Claude Code, `main` account (`~/.claude`) |
 | "use <account> for this" | `claude -Account <Name>` | that Claude Code account's usage |
 
+- When the user asks to hand off without naming an agent or account, pick Codex, Antigravity or
+  Claude on the `main` account yourself; use another account only when the user names it.
 - Do not pick yourself: a job for your own agent and account is just work to do here.
 - A Claude account other than `main` is a folder under `~/.claude-profiles` (see the
   `claude-accounts` skill). The script stops with a clear message when the account is not logged
@@ -45,8 +47,9 @@ conversation.
    pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Invoke-Agent.ps1" -Agent codex -PromptFile "<prompt file>" -WorkingDirectory "<project directory>"
    ```
 
-   - Read-only is the default: the target is told to report only, and writing is blocked. Add
-     `-AllowEdits` only when the user asked the other agent to change files.
+   - Read-only is the default: the target is told to report only, and its writing is limited as
+     Limits below describes for each agent. Add `-AllowEdits` only when the user asked the other
+     agent to change files.
    - Add `-Show` when the user wants to watch the job. It opens a terminal window that prints the
      prompt, each tool call and each reply as they happen, and stays open until Enter is pressed.
      The answer still comes back to you as usual.
@@ -86,7 +89,8 @@ resume command.
 ## Limits
 
 - A delegated job cannot delegate again; the script refuses, so jobs cannot loop between agents.
-- **Claude Code:** read-only disables its file-editing tools.
+- **Claude Code:** read-only disables its file-editing tools; it can still run shell commands, so
+  the report-only instruction is what keeps it from writing.
 - **Codex:** read-only runs in its read-only sandbox; `-AllowEdits` lets it write inside the
   working directory only.
 - **Antigravity:** a headless session cannot ask for permission, so it refuses shell commands. It
