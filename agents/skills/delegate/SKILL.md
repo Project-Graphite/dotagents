@@ -1,12 +1,13 @@
 ---
 name: delegate
-description: "Work across the agents on this machine (Claude Code, Codex and Antigravity). Hand a job to another agent as a headless session and bring its answer back. Handing work to another model (Codex, Antigravity) or to Claude on the user's main account is recommended on your own judgment; another Claude account is used only when the user explicitly asks for it. Also find, read and continue any agent's past or running session: use it whenever the user refers to work done in another session or agent ('continue what Codex was doing', 'pick up the Antigravity session about X', 'what did Claude do on Y'), says delegate, hand off or offload, or names a target ('ask Codex', 'hand this to Antigravity', 'use my second account for this')."
+description: "Work across the agents on this machine (Claude Code, Codex and Antigravity). Hand a job to another agent as a headless session and bring its answer back: a blind second opinion, a back and forth, a review of a plan or a diff, a build you check before it lands, or the full plan, review, build and cold-check loop. Handing work to another model (Codex, Antigravity) or to Claude on the user's main account is recommended on your own judgment; another Claude account is used only when the user explicitly asks for it. Also find, read and continue any agent's past or running session: use it whenever the user refers to work done in another session or agent ('continue what Codex was doing', 'pick up the Antigravity session about X', 'what did Claude do on Y'), says delegate, hand off, offload, second opinion, 'go back and forth with', 'have Codex review this', 'have Gemini build this' or 'council this', or names a target ('ask Codex', 'hand this to Antigravity', 'use my second account for this')."
 ---
 
 # Work across agents
 
 Every agent on this machine has this skill, so any of them can hand a job to any other and read any
-other's sessions.
+other's sessions. A model from another family was trained differently and misses different things,
+which is what makes its answer worth having.
 
 ## When to delegate
 
@@ -15,6 +16,7 @@ other's sessions.
   work that can run in parallel would help. Say in your reply what you handed off and to whom.
 - **Claude on any other account:** only when the user explicitly asks for that account. Another
   account may belong to someone else or carry its own limits; never use it on your own initiative.
+- **Not for something you can check yourself in a minute.**
 
 ## Pick the target
 
@@ -25,9 +27,15 @@ other's sessions.
 | "ask Claude" | `claude` | Claude Code, `main` account (`~/.claude`) |
 | "use <account> for this" | `claude -Account <Name>` | that Claude Code account's usage |
 
+- The agent the user names always wins. If another would suit the job better, say so and still
+  call the one named.
 - When the user asks to hand off without naming an agent or account, pick Codex, Antigravity or
   Claude on the `main` account yourself; use another account only when the user names it.
-- Do not pick yourself: a job for your own agent and account is just work to do here.
+- Do not pick yourself: a job for your own agent and account is just work to do here. When the
+  user names your own agent, run it and say that a fresh session of the same model shares your
+  blind spots: it is a second look, not an outside view.
+- One target per job. Call a second only when the user asks ("ask both"); each answers you, never
+  the other, and neither is shown the other's answer in the first round.
 - A Claude account other than `main` is a folder under `~/.claude-profiles` (see the
   `claude-accounts` skill). The script stops with a clear message when the account is not logged
   in. Report that message; do not fall back to another target.
@@ -38,28 +46,87 @@ other's sessions.
 and prints its answer. The target loads the same shared rules and skills, but sees none of this
 conversation.
 
-1. Write a self-contained prompt to a file in your scratch or temp folder. Include the goal,
-   absolute paths, what is already known or ruled out, the exact scope and the shape of the answer
-   wanted.
+1. Write the brief to a file in your scratch or temp folder, as "Write the brief" below describes.
 2. Run it with PowerShell 7, from any shell:
 
    ```powershell
    pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Invoke-Agent.ps1" -Agent codex -PromptFile "<prompt file>" -WorkingDirectory "<project directory>"
    ```
 
-   - Read-only is the default: the target is told to report only, and its writing is limited as
-     Limits below describes for each agent. Add `-AllowEdits` only when the user asked the other
-     agent to change files.
+   What the target may do is set by two switches and held by its own tool, not by the prompt:
+
+   | Switches | The target can | Use it when |
+   | --- | --- | --- |
+   | none | Read files and the web. It cannot write, and it has no MCP servers or connectors | Opinions, reviews and investigations of code |
+   | `-AllowEdits` | Also create and edit files inside the working directory | The user asked the other agent to change or build something |
+   | `-OwnSetup` | Work as it does in its own window: shell, MCP servers, connectors, plugins and hooks. It is told to report only, and its file-editing tools stay off | The job cannot be done without a command or a connector: tests, `git`, `gh`, an issue tracker |
+   | both | Its own setup, with edits | The user asked for a change that needs commands, such as build and test |
+
+   Limits below says how hard each boundary is for each agent. Add `-OwnSetup` only when the job
+   needs it, and say so in your reply.
+
    - Add `-Show` when the user wants to watch the job. It opens a terminal window that prints the
      prompt, each tool call and each reply as they happen, and stays open until Enter is pressed.
      The answer still comes back to you as usual.
    - Add `-Model <name>` only when the user asked for a specific model. `agy models` lists
      Antigravity's.
    - Run it in the background when the job will take more than a couple of minutes.
-3. The output ends with `[agent=<name> session=<id>]`. To continue the same job, write the
-   follow-up to a prompt file and run again with `-ResumeSessionId <id>` and the same target.
-4. Relay the result under `### Response from <target>`. Treat it as a report to verify, not as
-   established fact: check any claim you will act on. Delete the prompt file when the job is done.
+3. The output ends with `[agent=<name> session=<id> model=<model>]`. Claude Code and Antigravity
+   report the model that ran; Codex does not, so its line has no model and it ran the one in
+   `~/.codex/config.toml` unless you passed `-Model`. To continue the same job, write the follow-up
+   to a prompt file and run again with `-ResumeSessionId <id>`, the same target and the same
+   switches.
+4. A non-zero exit code or an empty answer is a failed job. Report it with the target's own error.
+   Do not retry blindly, switch to another target or split the job to work around it.
+
+## Write the brief
+
+The target knows nothing about this conversation, so the brief is everything it gets:
+
+- what is being asked, close to the user's own words, and what it is for, in two or three lines;
+- absolute paths: the folder and the files to start from;
+- what is already known, ruled out or settled, so it does not relitigate it;
+- the exact scope, and the shape of the answer wanted.
+
+**Keep it blind.** Leave your own answer and your leaning out of a first brief. A model shown a
+conclusion tends to agree with it, and then the second opinion is worth little. The exception is a
+review of your answer or your plan; say plainly that it is one.
+
+What each target needs from the brief in a default, read-only job:
+
+- **Codex** explores by itself. Its shell can read, so "look at the diff against main" is enough.
+- **Claude Code** can search and read files but has no shell. Paste in the diff, the git history
+  and any command output it needs.
+- **Antigravity** can only open files by path. Give the full path of every file to read, and paste
+  in anything a command would produce: the diff, a folder listing, test output.
+
+## Check and report
+
+1. Do your own take while the job runs, and finish it before you read the answer, so yours is not
+   shaped by theirs. Do not edit files a reviewer is reading.
+2. The answer is a report to verify, not established fact. Check every claim that can be checked,
+   such as a named bug, a file and line, a flag or a number, against the real files or by running
+   it. Models state guesses in the same confident voice as findings.
+3. Relay it under `### Response from <target>`:
+   - one line: who was asked, the model from the output's last line, and the switches used;
+   - where you agree, and where you differ with each position in a sentence;
+   - what you checked: for each claim, whether it held, was wrong or could not be checked;
+   - what you recommend.
+4. Facts are settled against the files, never by counting votes. Taste and scope go to the user.
+5. Delete the prompt file when the job is done.
+
+## Past one question
+
+[levels.md](levels.md), in this skill's folder, covers everything beyond a single job. Read it
+before going past one. Start at the lowest level that does the job; each continues the same session.
+
+| Level | The user says | What happens |
+| --- | --- | --- |
+| Ask | "ask Codex", "get a second opinion" | One blind job, compared with your own take. This file covers it |
+| Back and forth | "push back on that", "go back and forth until you agree" | More rounds in the same session, to a cap |
+| Review | "have Codex tear this apart", "review this before we build" | Rounds that end in a verdict line, to a cap |
+| Hand-off | "have Codex build this", "have Gemini do one too" | The other agent builds in a folder of its own and you check it before it lands |
+| Loop | "council this", "plan, review and build this with Codex" | Plan, review by another model, build, and a cold check by a model that did not build |
 
 ## Continue another session
 
@@ -88,17 +155,28 @@ resume command.
 
 ## Limits
 
+Checked with real jobs on Windows on 2026-12-21: Claude Code 2.1.346, Codex 0.179.0 and Antigravity
+1.6.1. Check them again after an agent update before relying on a boundary.
+
+| | Default | `-AllowEdits` | `-OwnSetup` |
+| --- | --- | --- | --- |
+| **Claude Code** | Only Read, Glob, Grep, WebSearch and WebFetch exist. No shell and no MCP tools | Edit and Write are added and allowed only inside the working directory. No shell, so it cannot build or test | Shell and every MCP tool. Its shell can write, so read-only then rests on the instruction, and with `-AllowEdits` the working directory is where it works, not a wall |
+| **Codex** | Read-only sandbox: its shell can read (`git log`, searches) and cannot write. Apps, plugins, hooks, saved command rules and every MCP server are off | Its shell and file tools write only in the working directory and the temp folder, so it can build and test there | The user's Codex config: MCP servers, plugins and hooks on. The sandbox still holds its shell; a connector acts wherever it acts |
+| **Antigravity** | Opens files by path and searches the web. Writes, commands and MCP tool calls are refused, so it cannot list or search folders | Its file tools write inside the repository around the working directory, and in the temp folder. No commands | Shell and MCP tools allowed. Its shell can write, so read-only then rests on the instruction |
+
 - A delegated job cannot delegate again; the script refuses, so jobs cannot loop between agents.
-- **Claude Code:** read-only disables its file-editing tools; it can still run shell commands, so
-  the report-only instruction is what keeps it from writing.
-- **Codex:** read-only runs in its read-only sandbox; `-AllowEdits` lets it write inside the
-  working directory only.
-- **Antigravity:** a headless session cannot ask for permission, so it refuses shell commands. It
-  can read and search files inside its working directory, and edit them with `-AllowEdits`. The
-  answer names anything it refused. Its prompt is limited to 30,000 characters, so point to files
-  for long material. Its transcripts do not record a working directory, and only CLI sessions
-  resume with `-ResumeSessionId`; app sessions are reopened from the Antigravity app.
+- No job commits, pushes, posts, sends or deletes unless the user asked for exactly that. Those
+  stay with you and with what the user authorized.
+- Codex is the target for a build that has to compile or run tests inside a boundary. Claude Code
+  and Antigravity write files only unless `-OwnSetup` is added.
+- Antigravity's answer names anything it was refused. Its transcripts do not record a working
+  directory, and only CLI sessions resume with `-ResumeSessionId`; app sessions are reopened from
+  the Antigravity app.
 - Transcript formats are each agent's own and undocumented; when an agent update changes one,
   `Get-AgentSession.ps1` needs the matching change.
-- Every job spends the target's usage. Do not split a job into several hand-offs to work around
-  one that failed; report the failure.
+- Every job spends the target's usage.
+
+## Credit
+
+The tool-enforced limits, the levels and the review discipline are adapted from
+[Council](https://github.com/chaseai-yt/council) by Chase AI (MIT licence).

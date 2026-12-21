@@ -5,6 +5,7 @@ param(
     [string]$WorkingDirectory = (Get-Location).Path,
     [string]$Account = 'main',
     [switch]$AllowEdits,
+    [switch]$OwnSetup,
     [switch]$Show,
     [string]$Model,
     [string]$ResumeSessionId
@@ -20,7 +21,10 @@ $prompt = "This is a job delegated by another agent session on the user's machin
 if (-not $AllowEdits) {
     $prompt += ' It is read-only: do not create, modify or delete files or any external state. Report findings only.'
 }
+$prompt += ' Mark what you verified against what you are assuming, and name anything you were refused or could not do.'
 $prompt += "`n`n" + (Get-Content -LiteralPath $PromptFile -Raw -Encoding UTF8)
+
+$folder = (Resolve-Path -LiteralPath $WorkingDirectory).Path -replace '\\', '/'
 
 $finished = "delegated-job-finished-$PID"
 if ($Show) {
@@ -65,7 +69,20 @@ try {
             }
 
             $arguments = @('-p', '--output-format', 'stream-json', '--verbose')
-            if (-not $AllowEdits) { $arguments += '--disallowedTools', 'Edit,Write,NotebookEdit' }
+            if ($OwnSetup) {
+                if (-not $AllowEdits) { $arguments += '--disallowedTools', 'Edit,Write,NotebookEdit' }
+            }
+            else {
+                $tools = @('Read', 'Glob', 'Grep', 'WebSearch', 'WebFetch')
+                $arguments += '--strict-mcp-config', '--permission-mode', 'dontAsk', '--allowedTools'
+                $arguments += $tools
+                if ($AllowEdits) {
+                    $tools += 'Edit', 'Write'
+                    $editable = ($folder -replace '^(\w):', { "//$($_.Groups[1].Value.ToLower())" }) + '/**'
+                    $arguments += "Edit($editable)", "Write($editable)"
+                }
+                $arguments += '--tools', ($tools -join ',')
+            }
             if ($Model) { $arguments += '--model', $Model }
             if ($ResumeSessionId) { $arguments += '--resume', $ResumeSessionId }
 
@@ -85,6 +102,7 @@ try {
             }
             $result = $response.result
             $session = "$($response.session_id) account=$Account"
+            $ranModel = $response.modelUsage.PSObject.Properties.Name -join ','
             $failed = $response.is_error
         }
         'codex' {
@@ -102,6 +120,19 @@ try {
             if ($ResumeSessionId) { $arguments += 'resume', $ResumeSessionId }
             $arguments += '--json', '--skip-git-repo-check', '-o', $lastMessage.FullName
             $arguments += '-c', "sandbox_mode=$($AllowEdits ? 'workspace-write' : 'read-only')"
+            if (-not $OwnSetup) {
+                $servers = & $codex mcp list --json | ConvertFrom-Json
+                if ($LASTEXITCODE -ne 0) {
+                    throw 'Codex could not list its MCP servers, so they cannot be switched off for this job'
+                }
+                $arguments += '--ignore-rules'
+                foreach ($feature in 'apps', 'plugins', 'hooks', 'multi_agent', 'computer_use', 'browser_use') {
+                    $arguments += '--disable', $feature
+                }
+                foreach ($server in $servers | Where-Object enabled) {
+                    $arguments += '-c', "mcp_servers.$($server.name).enabled=false"
+                }
+            }
             if ($Model) { $arguments += '-m', $Model }
 
             $prompt | & $codex @arguments - 2>$null | ForEach-Object {
@@ -123,11 +154,21 @@ try {
             Remove-Item -LiteralPath $lastMessage.FullName
         }
         'antigravity' {
-            if ($prompt.Length -gt 30000) {
-                throw 'Antigravity takes its prompt on the command line, which Windows caps near 32,000 characters; shorten the prompt and point to files for the rest'
-            }
+            $jobFolder = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) "delegated-job-$PID")).FullName
+            $brief = Join-Path $jobFolder 'brief.md'
+            Set-Content -LiteralPath $brief -Value $prompt -Encoding utf8
 
-            $arguments = @("--print=$prompt", '--output-format', 'stream-json', '--mode', ($AllowEdits ? 'accept-edits' : 'plan'))
+            $allow = @("read_file($folder)", "read_file($($jobFolder -replace '\\', '/'))", 'read_url(*)')
+            $deny = @()
+            if ($AllowEdits) { $allow += "write_file($folder)" } else { $deny += 'write_file(*)' }
+            if ($OwnSetup) { $allow += 'command(*)', 'mcp(*)' } else { $deny += 'command(*)', 'mcp(*)', 'execute_url(*)', 'download_url(*)' }
+            $settings = Join-Path $jobFolder 'settings.json'
+            ConvertTo-Json @{ permissions = @{ allow = $allow; deny = $deny } } | Set-Content -LiteralPath $settings -Encoding utf8
+
+            $arguments = @(
+                "--print=Read the brief at $($brief -replace '\\', '/') with read_file and follow it. You cannot ask questions. A refused call returns an error: report it and carry on. Give the complete answer in your final message."
+                '--output-format', 'stream-json', '--mode', 'accept-edits', '--settings', $settings
+            )
             if ($Model) { $arguments += '--model', $Model }
             if ($ResumeSessionId) { $arguments += '--conversation', $ResumeSessionId }
 
@@ -135,7 +176,10 @@ try {
             & $agy @arguments 2>$null | ForEach-Object {
                 $entry = ConvertFrom-Json $_
                 $step = $entry.step_update
-                if ($entry.event -eq 'result') {
+                if ($entry.event -eq 'init') {
+                    $ranModel = $entry.init.model
+                }
+                elseif ($entry.event -eq 'result') {
                     $response = $entry.result
                 }
                 elseif ($step.step_type -eq 'tool' -and $step.state -eq 'ACTIVE') {
@@ -149,16 +193,18 @@ try {
                     }
                 }
             }
+            Remove-Item -LiteralPath $jobFolder -Recurse
             $result = $response.response
             if ($response.denied_actions) {
-                $result += "`n`nRefused because a headless Antigravity session cannot ask for permission: " +
+                $result += "`n`nRefused by this job's limits: " +
                     (($response.denied_actions.action | Select-Object -Unique) -join ', ')
             }
             $session = $response.conversation_id
             $failed = $response.status -ne 'SUCCESS'
         }
     }
-    Show-Progress "----------`n[agent=$Agent session=$session]"
+    $trailer = "[agent=$Agent session=$session$($ranModel ? " model=$ranModel" : '')]"
+    Show-Progress "----------`n$trailer"
 }
 finally {
     Pop-Location
@@ -168,5 +214,5 @@ finally {
 }
 
 $result
-"`n[agent=$Agent session=$session]"
+"`n$trailer"
 if ($failed) { exit 1 }
