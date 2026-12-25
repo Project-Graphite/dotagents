@@ -8,7 +8,7 @@ The template ships these skills in `agents/skills`, plus one example in `workspa
 | `delegate` | Hands a job to Codex, Antigravity or another Claude account, and reads any agent's past sessions. |
 | `backup` | Zips a folder the repository does not mirror onto the `backups` release of the repository, and restores it. |
 | `claude-accounts` | Saved commands for several Claude Code logins that share one configuration. |
-| `presentations` | Rules and commands for building a talk and its slide deck with python-pptx: build, render, diff and check scripts. |
+| `presentations` | Rules and commands for building a talk and its slide deck with python-pptx: render, compare, check and share scripts. |
 | `documents` | Saved commands for HTML to PDF with headless Edge, SVG to PNG, and HTML to DOCX through Word. |
 | `git` | Saved Git and GitHub CLI commands. |
 | `kubectl` | Saved techniques for finding when a log pattern started by narrowing time windows, and for reading older logs from Loki. |

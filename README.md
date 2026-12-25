@@ -36,8 +36,8 @@ I got here is in [Making my stuff mine](https://project-graphite.com/amr/blog/ma
 | Codex | `~/.codex/AGENTS.md` is a hard link | reads `~/.agents/skills` |
 | Antigravity | `~/.gemini/AGENTS.md` is a hard link | `~/.gemini/config/skills` is a junction |
 
-Codex and Antigravity stop looking at a repository's root, so the global rules tell them to read
-the workspace's `AGENTS.md` and `.agents/skills` above it.
+Codex and Antigravity search upwards only as far as a repository's root, so the global rules also
+tell them to read the workspace's `AGENTS.md` and `.agents/skills` above it.
 
 ## Set it up
 

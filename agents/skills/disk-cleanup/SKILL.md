@@ -8,15 +8,15 @@ description: "Saved Windows disk-space commands - size folder trees fast with ro
 ## Measuring
 
 `robocopy <dir> C:\__void__ /L /S /XJ /BYTES /NJH /NFL /NDL /NC /R:0 /W:0`
-Size a folder tree fast — listing mode only, nothing is copied. Read the `Bytes :` total.
+Size a folder tree fast: listing mode only, nothing is copied. Read the `Bytes :` total.
 
 `Get-PSDrive C | Select-Object Used,Free`
 Used and free bytes on C:.
 
 `Get-ChildItem C:\ -Force -File | Sort-Object Length -Descending | Select-Object -First 8 Name,Length`
-Largest files at a drive root — catches pagefile.sys and hiberfil.sys.
+Largest files at a drive root. Catches pagefile.sys and hiberfil.sys.
 
-Avoid `du` from Git Bash on NTFS — it is an order of magnitude slower than robocopy.
+Avoid `du` from Git Bash on NTFS: it is an order of magnitude slower than robocopy.
 
 ## Docker
 
@@ -33,7 +33,7 @@ Remove every image.
 Drop the whole build cache.
 
 `docker volume prune -af`
-Delete all unused volumes — destructive, this is real data.
+Delete all unused volumes. Destructive: this is real data.
 
 `wsl --shutdown`
 Stop all WSL distros; required before the VHDX can be compacted.

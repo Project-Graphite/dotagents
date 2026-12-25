@@ -23,8 +23,7 @@ This page lists the failures that dotagents scripts report, with the cause and t
 | `The <Account> account is not logged in. Run 'claude-as <Account>' and /login once.` | The profile has no `.credentials.json`. | Run the command and log in. |
 | `No Claude account profile at <path>` | No folder with that name under `~/.claude-profiles`. | Create the folder and run `Sync-ClaudeAccounts.ps1`. |
 | `The Codex CLI is neither on the PATH nor in the VS Code extension folder` | `codex` is not found. | Install Codex, or put it on the `PATH`. |
-| `Antigravity takes its prompt on the command line, which Windows caps near 32,000 characters` | The prompt exceeds 30,000 characters. | Shorten the prompt and refer to files. |
-| Antigravity answer lists refused actions | A headless session cannot ask for permission. | Run the shell command in the calling session. |
+| Antigravity answer lists refused actions | A headless session cannot ask for permission. | Run the job again with `-AllowEdits` or `-OwnSetup`, or do that step in the calling session. |
 
 ## Claude accounts
 

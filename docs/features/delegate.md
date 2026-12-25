@@ -14,29 +14,29 @@ An agent does not delegate to itself. A Claude account other than `main` is used
 
 ## Jobs
 
-`Invoke-Agent.ps1` sends a prompt file to the target and prints the answer, ending with `[agent=<name> session=<id>]`.
+`Invoke-Agent.ps1` sends a prompt file to the target and prints the answer, ending with `[agent=<name> session=<id> model=<model>]`. Codex reports no model, so its line has none.
 
 | Behaviour | Detail |
 | :--- | :--- |
-| Read-only by default | The prompt tells the target to report only, and writing is blocked. `-AllowEdits` permits edits. |
+| Read-only by default | The prompt tells the target to report only, and its file-editing tools cannot write. `-AllowEdits` permits edits. |
+| Own setup | `-OwnSetup` gives the target its shell, MCP servers, connectors, plugins and hooks. |
 | Context | The target loads the same shared rules and skills and sees none of the calling conversation. The prompt file carries all context. |
 | No nesting | A job sets `AGENT_DELEGATED_JOB`. A script that finds it set stops with an error. |
 | Follow-up | `-ResumeSessionId <id>` with the same target continues a session. |
 | Progress window | `-Show` opens a terminal that prints the prompt, tool calls and replies, and stays open until Enter is pressed. |
 | Exit code | 1 when the job failed. |
 
-How read-only is enforced for each target:
+What each target can do, by switch:
 
-| Target | Read-only | With `-AllowEdits` |
-| :--- | :--- | :--- |
-| Claude Code | `Edit`, `Write` and `NotebookEdit` are disallowed. | Tools are not restricted. |
-| Codex | `sandbox_mode=read-only`. | `sandbox_mode=workspace-write`, which writes inside the working directory only. |
-| Antigravity | `--mode plan`. | `--mode accept-edits`. |
+| | Default | `-AllowEdits` | `-OwnSetup` |
+| --- | --- | --- | --- |
+| **Claude Code** | Only Read, Glob, Grep, WebSearch and WebFetch exist. No shell and no MCP tools | Edit and Write are added and allowed only inside the working directory. No shell, so it cannot build or test | Shell and every MCP tool. Its shell can write, so read-only then rests on the instruction, and with `-AllowEdits` the working directory is where it works, not a wall |
+| **Codex** | Read-only sandbox: its shell can read (`git log`, searches) and cannot write. Apps, plugins, hooks, saved command rules and every MCP server are off | Its shell and file tools write only in the working directory and the temp folder, so it can build and test there | The user's Codex config: MCP servers, plugins and hooks on. The sandbox still holds its shell; a connector acts wherever it acts |
+| **Antigravity** | Opens files by path and searches the web. Writes, commands and MCP tool calls are refused, so it cannot list or search folders | Its file tools can write in the working directory and the temp folder. No commands | Shell and MCP tools allowed. Its shell can write, so read-only then rests on the instruction |
 
 ### Limits
 
-- A headless Antigravity session cannot ask for permission, so it refuses shell commands. It reads and searches files inside its working directory. The answer names every refused action.
-- The Antigravity prompt is limited to 30,000 characters because it is passed on the command line. Longer material goes in files that the prompt names.
+- A headless Antigravity session cannot ask for permission, so it refuses what the switches do not allow. The answer names every refused action.
 - Only Antigravity CLI sessions resume with `-ResumeSessionId`. Antigravity app sessions are reopened in the app. Its transcripts do not record a working directory.
 - A job spends the target's usage.
 - A Claude account that is not logged in stops the job with a message that names `claude-as <Name>` and `/login`.

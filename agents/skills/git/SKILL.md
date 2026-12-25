@@ -5,10 +5,13 @@ description: "Saved Git and GitHub CLI commands - read the stored token without 
 
 # Git & GitHub
 
-`cmd /d /c 'echo url=https://github.com| git credential fill'` — read the GitHub token Git has stored, from
-PowerShell 5.1. Piping a PowerShell string into `git` adds a UTF-8 BOM on code page 65001 and breaks it.
+Read the GitHub token Git has stored, from PowerShell 5.1. Piping a PowerShell string into `git` adds a UTF-8 BOM on code page 65001 and breaks it.
 
-Pull every repo under a folder in parallel — finds each subfolder containing a `.git`, prints output
+```powershell
+cmd /d /c 'echo url=https://github.com| git credential fill'
+```
+
+Pull every repo under a folder in parallel: finds each subfolder containing a `.git`, prints output
 grouped per repo, and marks failures in red.
 
 ```powershell

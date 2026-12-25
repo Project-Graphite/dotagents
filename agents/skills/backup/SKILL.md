@@ -33,21 +33,21 @@ workspace's `.agents`, such as presentations and renders, and the `raw` folders 
 
 ## Commands
 
-`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Save -Path "<folder>"` — zip the folder
+`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Save -Path "<folder>"`: zip the folder
 and upload it. The backup is named after the folder; pass `-Name` to choose another name, which is
 required when two folders share a name.
 
-`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action List` — show every backup: its name,
+`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action List`: show every backup: its name,
 the folder it came from, its size and when it was saved.
 
-`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Restore -Name <name>` — download one
+`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Restore -Name <name>`: download one
 backup and extract it to the folder it came from. Files already there with the same name are
 overwritten; other files are left alone.
 
-`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Restore` — restore every backup. This
+`& "$HOME\.agents\skills\backup\Backup-Content.ps1" -Action Restore`: restore every backup. This
 is the one to run after a reinstall, once `sync.ps1 -Restore` has finished.
 
-`gh release delete-asset backups <name>.zip -R <owner>/<repo>` — delete a backup. Ask the user
+`gh release delete-asset backups <name>.zip -R <owner>/<repo>`: delete a backup. Ask the user
 before running it.
 
 ## After saving

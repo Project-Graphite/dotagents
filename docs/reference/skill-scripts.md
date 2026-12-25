@@ -17,11 +17,12 @@ pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Invoke-Agent.ps1" -Agent co
 | `-WorkingDirectory` | path | Current directory | Directory the job runs in. |
 | `-Account` | string | `main` | Claude account, for `-Agent claude`. |
 | `-AllowEdits` | switch | off | Permits the target to change files. |
+| `-OwnSetup` | switch | off | Runs the target with its own shell, MCP servers, connectors, plugins and hooks. |
 | `-Show` | switch | off | Opens a terminal that follows the job. |
 | `-Model` | string | target default | Model name. `agy models` lists Antigravity's. |
 | `-ResumeSessionId` | string | none | Continues the session with this id. |
 
-The output ends with `[agent=<name> session=<id>]`. For Claude the session value also carries `account=<Name>`.
+The output ends with `[agent=<name> session=<id> model=<model>]`; Codex reports no model, so its line has none. For Claude the session value also carries `account=<Name>`.
 
 ## Get-AgentSession.ps1
 

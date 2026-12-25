@@ -9,7 +9,7 @@ parts, a folder. It is written before the work and reviewed when the work is don
 
 ## Steps
 
-1. `<step>` — `<repository and files>`
+1. `<step>` in `<repository and files>`
 2. `<step>`
 
 ## Verification

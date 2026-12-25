@@ -8,7 +8,9 @@ description: "Saved kubectl techniques for finding when a log pattern started by
 Find when a log pattern started without piping: print only the first bytes of a window, then
 narrow the window until the first line changes.
 
+```powershell
 kubectl logs deploy/<name> -n <ns> --since-time=<YYYY-MM-DDTHH:MM:SSZ> --limit-bytes=2500 --context <ctx>
+```
 
 Read logs older than the running pod from Loki, read-only, through the API server proxy (no port-forward, no exec). Set the namespace, service and port to where Loki runs; `limit` is capped by Loki's `max_entries_limit_per_query`, 5000 by default:
 
