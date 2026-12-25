@@ -36,12 +36,12 @@ and the pointer is linked again. Each agent runs it at session start through a h
 
 `~/dotagents`, a private GitHub repo, one folder per source:
 
-- `agents/` — `~/.agents`: `AGENTS.md` and the skills written here. Installed third-party skills
+- `agents/`: `~/.agents`, that is `AGENTS.md` and the skills written here. Installed third-party skills
   are named in `InstalledSkills` in `dotagents.config.psd1` and stay out of the repo.
-- `workspaces/<name>/` — one per entry in `Workspaces` in `dotagents.config.psd1`: the workspace's
+- `workspaces/<name>/`: one per entry in `Workspaces` in `dotagents.config.psd1`: the workspace's
   `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, the `.agents` skills, plans, tasks and reports,
   and the archived records under `.Archive\.agents`.
-- `claude/`, `codex/`, `antigravity/` — only what that one agent reads: settings, scripts, hooks and
+- `claude/`, `codex/`, `antigravity/`: only what that one agent reads: settings, scripts, hooks and
   setup notes.
 
 `agents/` and `workspaces/` sync both ways with GitHub. The agent folders go one way, from this
@@ -53,22 +53,22 @@ When the user runs this skill with no other request, update the repo: run the sy
 it prints, scan the changed files for secrets, then run the sync again with `-Publish`. Running the
 skill is the instruction to push.
 
-`& "$HOME\dotagents\sync.ps1"` — repair the pointers, refresh every repo folder from its real
+`& "$HOME\dotagents\sync.ps1"`: repair the pointers, refresh every repo folder from its real
 location, then pull new commits from origin and write the files they add, change or delete under
 `agents/` and `workspaces/` back to their real locations (printed as `Received <path>`), and print
 what changed. It stops before copying anything when a source root is missing, because a missing
 source deletes its mirror, and stops without writing back when local and remote changes conflict in
 the repo or the repo has unpushed commits.
 
-`& "$HOME\dotagents\sync.ps1" -Publish "message"` — the same, then commit everything with that
+`& "$HOME\dotagents\sync.ps1" -Publish "message"`: the same, then commit everything with that
 message and push.
 
-`& "$HOME\dotagents\sync.ps1" -LinkOnly` — only repair the pointers; no copying and no network. Run
+`& "$HOME\dotagents\sync.ps1" -LinkOnly`: only repair the pointers; no copying and no network. Run
 it after editing `~/.agents/AGENTS.md`.
 
-`git -C "$HOME\dotagents" status --short` — see what changed since the last sync.
+`git -C "$HOME\dotagents" status --short`: see what changed since the last sync.
 
-`& "$HOME\dotagents\sync.ps1" -Restore` — for a new machine only: write every tracked file from the
+`& "$HOME\dotagents\sync.ps1" -Restore`: for a new machine only, write every tracked file from the
 repo to its real location, overwriting what is there, then create the pointers.
 
 ## Changing the setup

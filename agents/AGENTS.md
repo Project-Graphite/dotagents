@@ -139,8 +139,8 @@ earlier in the conversation.
   and name the files that were run. A quick suite, such as a small package's, can run whole.
 - If verification is not possible, state exactly what remains unverified and why. Never describe
   unrun code as working.
-- A shared contract change — a DTO, endpoint, payload shape, schema, event name or public signature
-  — lands with its in-scope consumers. Name any out-of-scope call sites that would otherwise break.
+- A shared contract change (a DTO, endpoint, payload shape, schema, event name or public signature)
+  lands with its in-scope consumers. Name any out-of-scope call sites that would otherwise break.
 
 # Writing code
 
@@ -194,8 +194,8 @@ genuinely wrong, explain why and ask before changing its expectation.
 
 ## Finish the change
 
-- Remove code made obsolete by the current edit — callers, exports, types, constants, branches,
-  styles and tests — and mention the removal.
+- Remove code made obsolete by the current edit (callers, exports, types, constants, branches,
+  styles and tests) and mention the removal.
 - Point out unrelated dead code and ask before deleting it.
 - Do not leave commented-out blocks or new TODO stubs behind.
 
