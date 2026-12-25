@@ -41,7 +41,7 @@ Junctions, hard links, `robocopy` and `fsutil` do the linking and copying, so th
    & "$HOME\dotagents\sync.ps1" -Restore
    ```
 
-9. Merge the hook templates into each agent's own file. Each hook runs `sync.ps1 -LinkOnly` at session start.
+9. Merge the hook templates into each agent's own file. Each hook runs `sync.ps1 -BackUpMemory` at session start, which repairs the pointers and pushes the [memory](features/memory.md) to the repository.
 
    | Template | Merge into |
    | :--- | :--- |
@@ -49,7 +49,7 @@ Junctions, hard links, `robocopy` and `fsutil` do the linking and copying, so th
    | `codex/hooks.example.json` | `~/.codex/hooks.json` |
    | `antigravity/hooks.example.json` | `~/.gemini/config/hooks.json` |
 
-   Merge `codex/config.example.toml` into `~/.codex/config.toml` as well. See [Configuration](configuration.md).
+   Merge `codex/config.example.toml` into `~/.codex/config.toml` as well, replacing `<you>` with the Windows user folder name. See [Configuration](configuration.md).
 10. Fill in the "About the user" section at the top of `~/.agents/AGENTS.md`.
 11. Publish.
 

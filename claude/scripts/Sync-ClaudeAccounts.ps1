@@ -98,8 +98,6 @@ foreach ($profileDirectory in Get-ChildItem -LiteralPath $profilesRoot -Director
     Sync-McpServers $profileDirectory.FullName $hubServersJson
 }
 
-& (Join-Path $HOME 'dotagents\sync.ps1') -LinkOnly
-
 foreach ($name in 'installed_plugins.json', 'known_marketplaces.json') {
     $path = Join-Path $hub "plugins\$name"
     if (-not (Test-Path -LiteralPath $path)) { continue }
@@ -112,3 +110,5 @@ foreach ($name in 'installed_plugins.json', 'known_marketplaces.json') {
 }
 
 if ($changes.Count) { "Claude account sync:`n" + ($changes -join "`n") }
+
+& (Join-Path $HOME 'dotagents\sync.ps1') -BackUpMemory

@@ -62,8 +62,10 @@ conversation.
    | `-OwnSetup` | Work as it does in its own window: shell, MCP servers, connectors, plugins and hooks. It is told to report only, and its file-editing tools stay off | The job cannot be done without a command or a connector: tests, `git`, `gh`, an issue tracker |
    | both | Its own setup, with edits | The user asked for a change that needs commands, such as build and test |
 
-   Limits below says how hard each boundary is for each agent. Add `-OwnSetup` only when the job
-   needs it, and say so in your reply.
+   Limits below says how hard each boundary is for each agent. Pick the switches the job really
+   needs before you start, because a target that lacks one comes back with refusals instead of
+   work. Say in your reply which you used. An Antigravity job that makes images or has to run
+   anything needs `-AllowEdits -OwnSetup`.
 
    - Add `-Show` when the user wants to watch the job. It opens a terminal window that prints the
      prompt, each tool call and each reply as they happen, and stays open until Enter is pressed.
@@ -76,8 +78,10 @@ conversation.
    `~/.codex/config.toml` unless you passed `-Model`. To continue the same job, write the follow-up
    to a prompt file and run again with `-ResumeSessionId <id>`, the same target and the same
    switches.
-4. A non-zero exit code or an empty answer is a failed job. Report it with the target's own error.
-   Do not retry blindly, switch to another target or split the job to work around it.
+4. A non-zero exit code is a failed job, and the script counts an empty answer as one. It prints
+   the target's own error; report that. When the error names a permission the switches did not
+   give, run the job again with the switch it needs, if the user's request covers it. Otherwise do not
+   retry blindly, switch to another target or split the job to work around it.
 
 ## Write the brief
 
@@ -97,8 +101,9 @@ What each target needs from the brief in a default, read-only job:
 - **Codex** explores by itself. Its shell can read, so "look at the diff against main" is enough.
 - **Claude Code** can search and read files but has no shell. Paste in the diff, the git history
   and any command output it needs.
-- **Antigravity** can only open files by path. Give the full path of every file to read, and paste
-  in anything a command would produce: the diff, a folder listing, test output.
+- **Antigravity** can open any file by path but cannot list or search folders. Give the full path
+  of every file to read, and paste in anything a command would produce: the diff, a folder
+  listing, test output.
 
 ## Check and report
 
@@ -118,7 +123,7 @@ What each target needs from the brief in a default, read-only job:
 ## Past one question
 
 [levels.md](levels.md), in this skill's folder, covers everything beyond a single job. Read it
-before going past one. Start at the lowest level that does the job; each continues the same session.
+before going past one. Start at the lowest level that does the job.
 
 | Level | The user says | What happens |
 | --- | --- | --- |
@@ -160,11 +165,16 @@ Checked with real jobs on Windows on 2026-12-21: Claude Code 2.1.346, Codex 0.17
 
 | | Default | `-AllowEdits` | `-OwnSetup` |
 | --- | --- | --- | --- |
-| **Claude Code** | Only Read, Glob, Grep, WebSearch and WebFetch exist. No shell and no MCP tools | Edit and Write are added and allowed only inside the working directory. No shell, so it cannot build or test | Shell and every MCP tool. Its shell can write, so read-only then rests on the instruction, and with `-AllowEdits` the working directory is where it works, not a wall |
-| **Codex** | Read-only sandbox: its shell can read (`git log`, searches) and cannot write. Apps, plugins, hooks, saved command rules and every MCP server are off | Its shell and file tools write only in the working directory and the temp folder, so it can build and test there | The user's Codex config: MCP servers, plugins and hooks on. The sandbox still holds its shell; a connector acts wherever it acts |
-| **Antigravity** | Opens files by path and searches the web. Writes, commands and MCP tool calls are refused, so it cannot list or search folders | Its file tools write inside the repository around the working directory, and in the temp folder. No commands | Shell and MCP tools allowed. Its shell can write, so read-only then rests on the instruction |
+| **Claude Code** | Only Read, Glob, Grep, WebSearch and WebFetch exist. No shell and no MCP tools. It reads any file | Edit and Write are added and allowed only inside the working directory. No shell, so it cannot build or test | Shell and every MCP tool. Its shell can write, so read-only then rests on the instruction, and with `-AllowEdits` the working directory is where it works, not a wall |
+| **Codex** | Read-only sandbox: its shell can read any file (`git log`, searches) and cannot write. Apps, plugins, hooks, saved command rules and every MCP server are off | Its shell and file tools write only in the working directory and the temp folder, so it can build and test there | The user's Codex config: MCP servers, plugins and hooks on. The sandbox still holds its shell; a connector acts wherever it acts |
+| **Antigravity** | Opens any file by path and searches the web. Writes, commands, image generation and MCP tool calls are refused, so it cannot list or search folders | Its file tools write inside the working directory, and it was also let into the temp folder. It can generate images, but they land in its own folder under `~/.gemini` and it has no command to move them; the answer gives the path | Shell and MCP tools allowed, and with `-AllowEdits` its file tools write anywhere. Its shell can write, so read-only then rests on the instruction |
 
 - A delegated job cannot delegate again; the script refuses, so jobs cannot loop between agents.
+- The user's own Claude Code hooks still run in every Claude job. They are the user's scripts, not
+  something the target controls.
+- An Antigravity job ends with no answer when a call needs a permission nobody can grant. The
+  script therefore gives or refuses each permission outright, tells the target what it has, and
+  reports such an ending as a failed job that names the permission.
 - No job commits, pushes, posts, sends or deletes unless the user asked for exactly that. Those
   stay with you and with what the user authorized.
 - Codex is the target for a build that has to compile or run tests inside a boundary. Claude Code

@@ -46,9 +46,9 @@ Each workspace expects an `AGENTS.md`, a `CLAUDE.md` that contains `@AGENTS.md`,
 | Template | Real location | Purpose |
 | :--- | :--- | :--- |
 | `claude/settings.example.json` | `~/.claude/settings.json` | Adds a `SessionStart` hook that runs `Sync-ClaudeAccounts.ps1`, sets `attribution.commit` and `attribution.pr` to empty strings, `attribution.sessionUrl` to `false` and `autoMemoryEnabled` to `false`. Replace `<you>` with the Windows user folder name. |
-| `codex/hooks.example.json` | `~/.codex/hooks.json` | Adds a `SessionStart` hook for the matcher `^(startup\|resume\|clear\|fork)$` that runs `sync.ps1 -LinkOnly` with a 30 second timeout. Review and trust the hook in Codex with `/hooks`. |
-| `codex/config.example.toml` | `~/.codex/config.toml` | Sets `project_doc_fallback_filenames` to `["CLAUDE.md"]`, adds `developer_instructions` that point Codex at the workspace `AGENTS.md` and `.agents/skills`, and declares a `playwright` MCP server. |
-| `antigravity/hooks.example.json` | `~/.gemini/config/hooks.json` | Adds a `SessionStart` hook under `dotagents-link-sync` that runs `sync.ps1 -LinkOnly` and prints `{}`, the empty answer Antigravity expects. |
+| `codex/hooks.example.json` | `~/.codex/hooks.json` | Adds a `SessionStart` hook for the matcher `^(startup\|resume\|clear\|fork)$` that runs `sync.ps1 -BackUpMemory` with a 30 second timeout. Review and trust the hook in Codex with `/hooks`. |
+| `codex/config.example.toml` | `~/.codex/config.toml` | Sets `project_doc_fallback_filenames` to `["CLAUDE.md"]`, adds `developer_instructions` that point Codex at the workspace `AGENTS.md` and `.agents/skills`, adds `~/.agents/memory` to `sandbox_workspace_write.writable_roots` so Codex can save to the memory, and declares a `playwright` MCP server. Replace `<you>` with the Windows user folder name. |
+| `antigravity/hooks.example.json` | `~/.gemini/config/hooks.json` | Adds a `SessionStart` hook under `dotagents-link-sync` that runs `sync.ps1 -BackUpMemory` and prints `{}`, the empty answer Antigravity expects. |
 
 Codex and Antigravity read `AGENTS.md` and `.agents/skills` only up to a repository's root. The global rules and the Codex `developer_instructions` direct them to also read the workspace root.
 

@@ -9,6 +9,7 @@ Sync is the behaviour of `sync.ps1`, which connects every agent to the hubs, mir
 | `& "$HOME\dotagents\sync.ps1"` | Repairs the pointers, copies each real path into its repository folder, pulls from GitHub, writes received changes back, and prints the repository status. |
 | `& "$HOME\dotagents\sync.ps1" -Publish "message"` | Runs the same steps, then commits everything with the message and pushes. |
 | `& "$HOME\dotagents\sync.ps1" -LinkOnly` | Repairs the pointers only. No copying and no network access. |
+| `& "$HOME\dotagents\sync.ps1" -BackUpMemory` | Repairs the pointers, then commits and pushes `agents\memory` only. The session-start hooks run it. |
 | `& "$HOME\dotagents\sync.ps1" -Restore` | Writes every tracked file from the repository to its real location, then creates the pointers. For a new machine. |
 
 ## One run
@@ -20,6 +21,12 @@ Sync is the behaviour of `sync.ps1`, which connects every agent to the hubs, mir
 2. **Mirror.** Each tracked path is copied into its repository folder. Folders use `robocopy /MIR`, so a file deleted at the source is deleted from the mirror. A source that no longer exists removes its mirror.
 3. **Receive.** New commits on the remote branch are merged fast-forward. Each file that they add, change or delete under `agents\` or `workspaces\` is written back to its real location and printed as `Received <path>`. Uncommitted changes are stashed during the merge and restored afterwards.
 4. **Publish.** With `-Publish`, `git add -A`, `git commit` and `git push` run. A failed commit stops the run before the push.
+
+## Memory backup
+
+`-BackUpMemory` copies `~/.agents/memory` into `agents\memory`, commits that folder as `Update memory` and pushes. Other changes in the repository stay uncommitted. It ends without network access when the memory has not changed, and does nothing when `~/.agents/memory` does not exist.
+
+It stops without committing when GitHub cannot be reached, when origin has newer commits, or when the repository has unpushed commits outside the memory. The entries stay on the machine and the next session start tries again.
 
 ## Restore
 

@@ -24,8 +24,9 @@ other account is a folder under `~/.claude-profiles` that holds its login and li
 
 - `scripts\Sync-ClaudeAccounts.ps1` creates and repairs the links, merges anything an account
   wrote into its own folder back into `~/.claude` (newest file wins), copies the main account's
-  user-level MCP servers into each profile, and runs `~/dotagents/sync.ps1 -LinkOnly`. The
-  `SessionStart` hook in `settings.example.json` runs it at the start of every session.
+  user-level MCP servers into each profile, and runs `~/dotagents/sync.ps1 -BackUpMemory`, which
+  repairs the pointers and pushes the memory. The `SessionStart` hook in `settings.example.json`
+  runs it at the start of every session.
 - `scripts\claude-accounts.ps1` defines `claude-as`, one `claude-<name>` shortcut per profile
   folder, and `cc-switch` for VS Code.
 - The `delegate` skill lets a session hand a job to another account, or to Codex or Antigravity.

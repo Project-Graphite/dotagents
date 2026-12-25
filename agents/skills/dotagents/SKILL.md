@@ -1,6 +1,6 @@
 ---
 name: dotagents
-description: "How the shared agent setup works and how to sync it - the .agents hubs that Claude Code, Codex and Antigravity all read, the pointers into them, and the dotagents repo that mirrors them to GitHub. Use when the user says dotagents, asks to sync or publish agent config, or when adding or moving a shared rule, skill, workspace or agent pointer."
+description: "How the shared agent setup works and how to sync it - the .agents hubs and memory that Claude Code, Codex and Antigravity all read, the pointers into them, and the dotagents repo that mirrors them to GitHub. Use when the user says dotagents, asks to sync or publish agent config, or when adding or moving a shared rule, skill, workspace or agent pointer."
 ---
 
 # dotagents
@@ -16,6 +16,10 @@ agent has it at once; nothing is copied between agents.
 | Global | `~/.agents/AGENTS.md` | `~/.agents/skills` |
 | Each workspace | `<workspace>\AGENTS.md` | `<workspace>\.agents` |
 
+The user's memory, `~/.agents/memory`, sits in the global hub. Agents reach it by path through the
+"Use the user's memory" rule, so it needs no pointer. Its `INDEX.md` lists the files and the entry
+format; the `memory-sweep` skill finds reactions that were never saved.
+
 How each agent reaches a hub:
 
 | Agent | Global rules | Global skills | Workspace rules | Workspace skills |
@@ -30,13 +34,14 @@ them up to the workspace root.
 
 A hard link breaks when a tool replaces the file instead of writing into it, which Claude Code's
 edit tools do. `sync.ps1 -LinkOnly` repairs every pointer: the newest copy is written into the hub
-and the pointer is linked again. Each agent runs it at session start through a hook.
+and the pointer is linked again. Each agent runs `sync.ps1 -BackUpMemory` at session start through a
+hook, which does the same repair and then pushes the memory.
 
 ## The repo
 
 `~/dotagents`, a private GitHub repo, one folder per source:
 
-- `agents/`: `~/.agents`, that is `AGENTS.md` and the skills written here. Installed third-party skills
+- `agents/`: `~/.agents`, that is `AGENTS.md`, `memory` and the skills written here. Installed third-party skills
   are named in `InstalledSkills` in `dotagents.config.psd1` and stay out of the repo.
 - `workspaces/<name>/`: one per entry in `Workspaces` in `dotagents.config.psd1`: the workspace's
   `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, the `.agents` skills, plans, tasks and reports,
@@ -66,6 +71,11 @@ message and push.
 `& "$HOME\dotagents\sync.ps1" -LinkOnly`: only repair the pointers; no copying and no network. Run
 it after editing `~/.agents/AGENTS.md`.
 
+`& "$HOME\dotagents\sync.ps1" -BackUpMemory`: repair the pointers, then commit and push
+`agents/memory` alone. It leaves every other change in the repo uncommitted, stays off the network
+when the memory has not changed, and stops without committing when GitHub cannot be reached, origin
+has newer commits, or the repo has unpushed commits outside the memory.
+
 `git -C "$HOME\dotagents" status --short`: see what changed since the last sync.
 
 `& "$HOME\dotagents\sync.ps1" -Restore`: for a new machine only, write every tracked file from the
@@ -73,6 +83,8 @@ repo to its real location, overwriting what is there, then create the pointers.
 
 ## Changing the setup
 
+- A new preference goes in the memory, in the format its `INDEX.md` gives. The next session start
+  pushes it.
 - A new shared rule goes in the hub's `AGENTS.md`; a new shared skill is a new folder in the hub's
   `skills`. Both sync without further setup.
 - After installing a third-party skill, add its folder name to `InstalledSkills` so it stays out of

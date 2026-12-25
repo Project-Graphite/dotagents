@@ -1,7 +1,8 @@
 # Past one question
 
-Read [SKILL.md](SKILL.md) first; its rules apply at every level. Each level continues the same
-session with `-ResumeSessionId` and the same switches, so nothing is briefed twice.
+Read [SKILL.md](SKILL.md) first; its rules apply at every level. Rounds with a target in the same
+role continue its session with `-ResumeSessionId`, so nothing is briefed twice. A new role, such as
+a builder or an inspector, starts a new session, and an inspection always does.
 
 | Level | Cap | The user is asked |
 | --- | --- | --- |
@@ -77,7 +78,9 @@ are making, or one part of a split. It needs `-AllowEdits`, so only when the use
 **Where it writes.** When the user asked for the change in place, run it in the project and review the
 diff afterwards. When the result should be checked before it lands, as with a build or a version to
 compare, give it a folder of its own as `-WorkingDirectory`: a git worktree, or a staging folder
-holding the files it builds on. A git worktree is a boundary for all three agents.
+holding the files it builds on. That keeps its work apart from the user's tree. It is a boundary only
+without `-OwnSetup`, and only when the folder is outside the temp folder, where Codex and
+Antigravity can write anyway.
 
 **Which agent.** Codex builds and tests inside its sandbox, so it is the one for a build that has
 to compile or run tests. Claude Code and Antigravity write files only: run the build and the tests

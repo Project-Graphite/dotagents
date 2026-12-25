@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\dotagents\\sync.ps1\" -LinkOnly >nul & echo {}"
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\dotagents\\sync.ps1\" -BackUpMemory >nul & echo {}"
       }
     ]
   }

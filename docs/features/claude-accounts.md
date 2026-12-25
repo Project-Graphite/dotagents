@@ -24,8 +24,8 @@ Any folder under `~/.claude-profiles` is an account. No further configuration is
 - Merges what an account wrote into its own folder back into `~/.claude`. The newest file wins.
 - Copies the `mcpServers` of the main account's `~/.claude.json` into each profile's `.claude.json`.
 - Rewrites account-specific paths in `plugins\installed_plugins.json` and `plugins\known_marketplaces.json` to `~/.claude`.
-- Runs `~/dotagents/sync.ps1 -LinkOnly`.
 - Prints the changes it made, or nothing.
+- Runs `~/dotagents/sync.ps1 -BackUpMemory`.
 
 A folder that is in use and cannot be renamed is reported as `still separate (in use, retried next session)` and is retried at the next session.
 

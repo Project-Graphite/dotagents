@@ -9,6 +9,7 @@ This page describes the layout of the dotagents repository and the checks that r
 | `sync.ps1` | Pointers, mirror, two-way sync and restore. |
 | `dotagents.config.psd1` | `Workspaces` and `InstalledSkills`. |
 | `agents/AGENTS.md` | Global rules template. |
+| `agents/memory/` | `INDEX.md` of an empty memory. |
 | `agents/skills/` | Bundled skills. Each folder holds a `SKILL.md` and its scripts. |
 | `workspaces/example/` | Example workspace hub: `AGENTS.md`, `CLAUDE.md`, a skill, a plan and a task record. |
 | `claude/` | `CLAUDE.md`, `settings.example.json`, `README.md` and the scripts for several accounts. |
@@ -25,6 +26,7 @@ This page describes the layout of the dotagents repository and the checks that r
 | `& "$HOME\dotagents\sync.ps1"` | Sync with the real locations and GitHub. |
 | `& "$HOME\dotagents\sync.ps1" -Publish "<message>"` | Sync, commit and push. |
 | `& "$HOME\dotagents\sync.ps1" -LinkOnly` | Repair the pointers. |
+| `& "$HOME\dotagents\sync.ps1" -BackUpMemory` | Repair the pointers, then commit and push the memory. |
 | `& "$HOME\dotagents\sync.ps1" -Restore` | Write the repository to the real locations. |
 | `git -C "$HOME\dotagents" status --short` | Show what changed since the last sync. |
 

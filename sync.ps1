@@ -1,4 +1,4 @@
-param([string]$Publish, [switch]$LinkOnly, [switch]$Restore)
+param([string]$Publish, [switch]$LinkOnly, [switch]$BackUpMemory, [switch]$Restore)
 
 $ErrorActionPreference = 'Stop'
 
@@ -18,6 +18,7 @@ $sharedLinks = @(
 $trackedPaths = @(
     @{ Source = "$agentsHome\AGENTS.md"; Destination = 'agents\AGENTS.md' }
     @{ Source = "$agentsHome\skills";    Destination = 'agents\skills'; ExcludedDirectories = $config.InstalledSkills }
+    @{ Source = "$agentsHome\memory";    Destination = 'agents\memory' }
 )
 if (Test-Path $claudeHome) {
     $trackedPaths += @(
@@ -152,6 +153,42 @@ function Receive-RemoteChanges {
     }
 }
 
+function Publish-Memory {
+    if (-not (Test-Path "$agentsHome\memory")) {
+        return
+    }
+
+    Copy-TrackedDirectory -Source "$agentsHome\memory" -Destination (Join-Path $PSScriptRoot 'agents\memory')
+    git -C $PSScriptRoot -c core.safecrlf=false add -- agents/memory
+    $changed = git -C $PSScriptRoot diff --cached --name-only -- agents/memory
+    if (-not $changed -and (git -C $PSScriptRoot rev-list --count '@{u}..HEAD') -eq '0') {
+        return
+    }
+
+    git -C $PSScriptRoot fetch --quiet
+    if ($LASTEXITCODE -ne 0) {
+        throw 'GitHub could not be reached; the memory was not pushed'
+    }
+    if ((git -C $PSScriptRoot rev-list --count 'HEAD..@{u}') -ne '0') {
+        throw 'Origin has newer commits; run sync.ps1 to receive them. The memory was not pushed'
+    }
+    if ((git -C $PSScriptRoot rev-list --count '@{u}..HEAD' -- . ':(exclude)agents/memory') -ne '0') {
+        throw 'The repo has unpushed commits outside the memory; push them first. The memory was not pushed'
+    }
+
+    if ($changed) {
+        git -C $PSScriptRoot -c core.safecrlf=false commit --quiet -m 'Update memory' -- agents/memory
+        if ($LASTEXITCODE -ne 0) {
+            throw 'git commit failed; the memory was not pushed'
+        }
+    }
+    git -C $PSScriptRoot push --quiet
+    if ($LASTEXITCODE -ne 0) {
+        throw 'git push failed; the next session start tries again'
+    }
+    Write-Output 'Pushed the memory to GitHub'
+}
+
 if ($Restore) {
     foreach ($tracked in $trackedPaths) {
         $mirror = Join-Path $PSScriptRoot $tracked.Destination
@@ -173,6 +210,10 @@ foreach ($sharedLink in $sharedLinks) {
     Connect-SharedLink -AgentHome $sharedLink.AgentHome -Link $sharedLink.Link -Target $sharedLink.Target
 }
 if ($LinkOnly -or $Restore) {
+    return
+}
+if ($BackUpMemory) {
+    Publish-Memory
     return
 }
 

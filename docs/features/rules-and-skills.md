@@ -1,6 +1,6 @@
 # Rules and skills
 
-Rules and skills are the content of a hub: `AGENTS.md` files that state how agents behave, and skill folders that give agents saved commands and procedures.
+Rules and skills are the main content of a hub: `AGENTS.md` files that state how agents behave, and skill folders that give agents saved commands and procedures.
 
 ## Rules
 
@@ -12,6 +12,8 @@ Rules and skills are the content of a hub: `AGENTS.md` files that state how agen
 A repository's own `AGENTS.md` adds to both. The closer file wins when guidance conflicts.
 
 After editing `~/.agents/AGENTS.md`, run `& "$HOME\dotagents\sync.ps1" -LinkOnly` so every pointer is current. The template's `agents/AGENTS.md` opens with an "About the user" section to fill in.
+
+Preferences that are not rules belong in the [memory](memory.md).
 
 ## Skills
 

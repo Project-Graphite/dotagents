@@ -47,14 +47,21 @@
   <g font-family="Segoe UI, system-ui, sans-serif">
     <text x="40" y="264" fill="#9495A0" font-size="13" letter-spacing="1.5">OTHER MODES</text>
 
-    <rect x="40" y="282" width="450" height="98" rx="14" fill="#141418" stroke="#282830"/>
+    <rect x="40" y="282" width="290" height="116" rx="14" fill="#141418" stroke="#282830"/>
     <text x="60" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-LinkOnly</text>
-    <text x="60" y="340" fill="#9495A0" font-size="12.5">Step 1 only, no copying and no network. Every agent</text>
-    <text x="60" y="358" fill="#9495A0" font-size="12.5">runs it from a session-start hook.</text>
+    <text x="60" y="340" fill="#9495A0" font-size="12.5">Step 1 only: no copying and</text>
+    <text x="60" y="358" fill="#9495A0" font-size="12.5">no network.</text>
 
-    <rect x="510" y="282" width="450" height="98" rx="14" fill="#141418" stroke="#282830"/>
-    <text x="530" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-Restore</text>
-    <text x="530" y="340" fill="#9495A0" font-size="12.5">New machine only: write every tracked file from the repo</text>
-    <text x="530" y="358" fill="#9495A0" font-size="12.5">to its real location, then create the pointers.</text>
+    <rect x="355" y="282" width="290" height="116" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="375" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-BackUpMemory</text>
+    <text x="375" y="340" fill="#9495A0" font-size="12.5">Step 1, then commit and push only</text>
+    <text x="375" y="358" fill="#9495A0" font-size="12.5">agents\memory. Every agent runs it</text>
+    <text x="375" y="376" fill="#9495A0" font-size="12.5">from a session-start hook.</text>
+
+    <rect x="670" y="282" width="290" height="116" rx="14" fill="#141418" stroke="#282830"/>
+    <text x="690" y="314" fill="#EFEFF2" font-size="15" font-family="Consolas, monospace">-Restore</text>
+    <text x="690" y="340" fill="#9495A0" font-size="12.5">New machine only: write every file</text>
+    <text x="690" y="358" fill="#9495A0" font-size="12.5">from the repo to its real location,</text>
+    <text x="690" y="376" fill="#9495A0" font-size="12.5">then create the pointers.</text>
   </g>
 </svg>

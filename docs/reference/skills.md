@@ -6,6 +6,7 @@ The template ships these skills in `agents/skills`, plus one example in `workspa
 | :--- | :--- |
 | `dotagents` | How the setup works and how to sync and publish it. |
 | `delegate` | Hands a job to Codex, Antigravity or another Claude account, and reads any agent's past sessions. |
+| `memory-sweep` | Finds reactions in past sessions that no agent saved to the memory, and saves the approved ones. |
 | `backup` | Zips a folder the repository does not mirror onto the `backups` release of the repository, and restores it. |
 | `claude-accounts` | Saved commands for several Claude Code logins that share one configuration. |
 | `presentations` | Rules and commands for building a talk and its slide deck with python-pptx: render, compare, check and share scripts. |

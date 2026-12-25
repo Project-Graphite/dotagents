@@ -41,12 +41,14 @@
   </g>
 
   <g font-family="Segoe UI, system-ui, sans-serif">
-    <rect x="420" y="160" width="220" height="150" rx="14" fill="#1D1D24" stroke="#22D3EE" stroke-width="1.5"/>
-    <text x="440" y="196" fill="#22D3EE" font-size="20" font-family="Consolas, monospace">~/.agents</text>
-    <text x="440" y="232" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">AGENTS.md</text>
-    <text x="440" y="250" fill="#9495A0" font-size="12.5">every rule, written once</text>
-    <text x="440" y="278" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">skills\</text>
-    <text x="440" y="296" fill="#9495A0" font-size="12.5">one folder per skill</text>
+    <rect x="420" y="137" width="220" height="196" rx="14" fill="#1D1D24" stroke="#22D3EE" stroke-width="1.5"/>
+    <text x="440" y="173" fill="#22D3EE" font-size="20" font-family="Consolas, monospace">~/.agents</text>
+    <text x="440" y="207" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">AGENTS.md</text>
+    <text x="440" y="225" fill="#9495A0" font-size="12.5">every rule, written once</text>
+    <text x="440" y="253" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">skills\</text>
+    <text x="440" y="271" fill="#9495A0" font-size="12.5">one folder per skill</text>
+    <text x="440" y="299" fill="#EFEFF2" font-size="14" font-family="Consolas, monospace">memory\</text>
+    <text x="440" y="317" fill="#9495A0" font-size="12.5">what you liked and rejected</text>
   </g>
 
   <g font-family="Segoe UI, system-ui, sans-serif">

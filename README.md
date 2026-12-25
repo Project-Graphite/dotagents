@@ -21,6 +21,8 @@ I got here is in [Making my stuff mine](https://project-graphite.com/amr/blog/ma
   through pointers: an import, hard links or junctions.
 - Keeps a hub per **workspace**, a folder that holds several repositories, so plans and task records
   that span them have one home.
+- Keeps a **memory** of what you liked, disliked and turned down, so the next agent does not offer you
+  the thing you already rejected.
 - Mirrors the hubs to a private GitHub repository, pulls changes from your other machines and
   rebuilds everything after a reinstall.
 - Lets agents hand work to each other and read each other's past sessions.
@@ -78,7 +80,8 @@ Needs Windows 11, Git, the GitHub CLI (`gh`), PowerShell 7 and at least one of t
    & "$HOME\dotagents\sync.ps1" -Restore
    ```
 
-6. **Add the session-start hooks** that repair the pointers: merge
+6. **Add the session-start hooks** that repair the pointers and push the memory to your repository:
+   merge
    [`claude/settings.example.json`](claude/settings.example.json),
    [`codex/hooks.example.json`](codex/hooks.example.json) and
    [`antigravity/hooks.example.json`](antigravity/hooks.example.json) into each agent's own file.
@@ -95,13 +98,14 @@ On a second machine, or after a reinstall, run steps 1, 2, 5 and 6 only.
 
 ## Day to day
 
-<p align="center"><img src=".images/sync.png" width="900" alt="One run of sync.ps1: repair the pointers, mirror each real path into the repo, receive changes from GitHub and write them back, then with -Publish commit and push. -LinkOnly repairs pointers only; -Restore rebuilds a new machine."></p>
+<p align="center"><img src=".images/sync.png" width="900" alt="One run of sync.ps1: repair the pointers, mirror each real path into the repo, receive changes from GitHub and write them back, then with -Publish commit and push. -LinkOnly repairs pointers only; -BackUpMemory pushes only the memory; -Restore rebuilds a new machine."></p>
 
 | To do this | Run |
 | --- | --- |
 | Sync with GitHub both ways and see what changed | `& "$HOME\dotagents\sync.ps1"` |
 | The same, then commit and push | `& "$HOME\dotagents\sync.ps1" -Publish "message"` |
 | Repair the pointers after editing the rules | `& "$HOME\dotagents\sync.ps1" -LinkOnly` |
+| Push only the memory, without waiting for a session to start | `& "$HOME\dotagents\sync.ps1" -BackUpMemory` |
 
 You can also ask any agent to "sync dotagents": the `dotagents` skill runs the sync, reads the
 status, scans the changes for secrets and publishes.
@@ -111,6 +115,20 @@ status, scans the changes for secrets and publishes.
 - **A new skill** is a folder with a `SKILL.md` in `~/.agents/skills` or `<workspace>\.agents\skills`.
 - **A third-party skill** you install goes in `InstalledSkills`, so the repo does not carry it.
 - **A new workspace** is one more entry in `Workspaces`.
+
+## It remembers what you liked
+
+Rules are for what must always hold. Taste is softer: you hated that sidebar, you liked that tone, you
+said no to that library. The memory in `~/.agents/memory` keeps those, one line each, in your own words
+and with the date.
+
+Say what you think of a result and the agent saves it. Before the next design, text or plan it reads a
+short index and opens only the files that match the task, so the memory can grow without filling the
+conversation. Your current request and your rules always win over it.
+
+Each session start pushes the memory to your repository and nothing else. Ask for a "memory sweep" and
+the agent looks through your past sessions for reactions nobody saved, then shows you the list before
+it keeps any. More in [Memory](docs/features/memory.md).
 
 ## Agents working with agents
 
@@ -128,7 +146,7 @@ works from any agent.
 | --- | --- |
 | [`sync.ps1`](sync.ps1) | The whole mechanism: pointers, mirror, two-way sync, restore |
 | [`dotagents.config.psd1`](dotagents.config.psd1) | Your workspaces and the third-party skills to keep out of the repo |
-| [`agents/`](agents) | Starter rules (`AGENTS.md`) and [eleven skills](docs/reference/skills.md), from handing off jobs to building a slide deck |
+| [`agents/`](agents) | Starter rules (`AGENTS.md`), an empty memory and [twelve skills](docs/reference/skills.md), from handing off jobs to building a slide deck |
 | [`workspaces/example/`](workspaces/example) | A workspace hub: rules, a saved-commands skill, a plan and a task record |
 | [`claude/`](claude) | `CLAUDE.md`, the session-start hook and the scripts for several Claude Code accounts |
 | [`codex/`](codex), [`antigravity/`](antigravity) | Config and hook templates, and setup notes |
@@ -139,9 +157,11 @@ works from any agent.
 - **Windows only.** Junctions, hard links, `robocopy` and `fsutil` do the work. Hard links are used
   because symbolic links need administrator rights.
 - **Hard links can break.** Some tools save a file by replacing it. `-LinkOnly` writes the newest
-  copy into the hub and links again, and each agent runs it from a session-start hook.
+  copy into the hub and links again, and each agent does the same from a session-start hook.
 - **Nothing is deleted by mistake.** The sync refuses to run when a source folder is missing,
   because the mirror of a missing folder would be deleted and pushed.
+- **The memory pushes itself.** Every other change waits for `-Publish`, but the session-start hooks
+  commit and push `agents/memory`. Keep the repository private.
 - **Credentials stay on the machine.** Logins, `config.toml`, MCP tokens, transcripts, caches and
   `settings.local.json` are never mirrored. `~/.claude/settings.json` is, so keep keys out of its
   `env` block.

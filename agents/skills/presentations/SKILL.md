@@ -106,8 +106,8 @@ Hand the visual design to another agent through the `delegate` skill, for exampl
 pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Invoke-Agent.ps1" -Agent antigravity -AllowEdits -PromptFile "<prompt file>" -WorkingDirectory "<workspace root>"
 ```
 
-- Run it from the workspace root; a headless Antigravity session cannot read outside its working
-  directory.
+- Run it from the workspace root. It can read files anywhere, but it writes only inside its working
+  directory, and a write outside it ends the job with no answer.
 - It cannot run commands. Give it renders of the current slides, build and render what it writes,
   and send the defects back to the same session with `-ResumeSessionId`.
 - Fix the words, the slide order and the palette in the brief, and check afterwards that it changed

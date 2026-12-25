@@ -1,6 +1,6 @@
 # Skill scripts
 
-The scripts shipped inside skills are `Invoke-Agent.ps1` and `Get-AgentSession.ps1` (skill `delegate`) and `Backup-Content.ps1` (skill `backup`). `Invoke-Agent.ps1` and `Get-AgentSession.ps1` require PowerShell 7.
+The scripts shipped inside skills are `Invoke-Agent.ps1` and `Get-AgentSession.ps1` (skill `delegate`), `Get-Reactions.ps1` (skill `memory-sweep`) and `Backup-Content.ps1` (skill `backup`). The first three require PowerShell 7.
 
 ## Invoke-Agent.ps1
 
@@ -38,6 +38,21 @@ The output ends with `[agent=<name> session=<id> model=<model>]`; Codex reports 
 ```powershell
 pwsh -NoProfile -File "$HOME\.agents\skills\delegate\Get-AgentSession.ps1" -Search "<words>"
 ```
+
+## Get-Reactions.ps1
+
+`~/.agents/skills/memory-sweep/Get-Reactions.ps1` prints the user's past messages that read like a reaction, from the saved sessions of all three agents.
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `-Since` | date | required | Reads messages written on or after this date. |
+| `-Context` | int | 120 | Characters shown before the first match. Up to twice as many follow it. |
+
+```powershell
+pwsh -NoProfile -File "$HOME\.agents\skills\memory-sweep\Get-Reactions.ps1" -Since 2026-01-05
+```
+
+Each result is two lines: the date, agent, folder and session id, then the words around the match.
 
 ## Backup-Content.ps1
 

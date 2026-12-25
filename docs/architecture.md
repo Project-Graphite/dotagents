@@ -6,13 +6,13 @@ This page describes the components of dotagents, how an agent reaches a hub, how
 
 | Component | Technology | Responsibility |
 | :--- | :--- | :--- |
-| Global hub | `~/.agents`: `AGENTS.md` and `skills/` | Holds the rules and skills shared by every project. |
+| Global hub | `~/.agents`: `AGENTS.md`, `skills/` and `memory/` | Holds the rules, skills and user preferences shared by every project. |
 | Workspace hub | `<workspace>\AGENTS.md` and `<workspace>\.agents` | Holds the rules, skills, plans, task records and reports for one folder of repositories. |
 | Pointers | Import, hard links, junctions | Let each agent read a hub without copying it. |
 | `sync.ps1` | PowerShell, `robocopy`, `fsutil`, Git | Repairs pointers, mirrors paths into the repository, receives remote changes, publishes, restores. |
 | Repository | Private GitHub repository cloned to `~/dotagents` | Stores the mirror and its history. |
-| Session-start hooks | Agent hook files | Run the pointer repair at the start of each agent session. |
-| Skill scripts | PowerShell 7 | Delegation, session reading and backup. |
+| Session-start hooks | Agent hook files | Repair the pointers and push the memory at the start of each agent session. |
+| Skill scripts | PowerShell 7 | Delegation, session reading, memory sweep and backup. |
 | Claude account scripts | PowerShell 7 | Share one Claude Code configuration across logins. |
 
 ![Claude Code, Codex and Antigravity each point into ~/.agents through an import, hard links or junctions. sync.ps1 mirrors ~/.agents to ~/dotagents, a private GitHub repository. Each workspace has its own hub: AGENTS.md and a .agents folder above its repositories.](images/architecture.png)
@@ -25,6 +25,8 @@ Each scope has one hub. Every agent reads the hub, an agent's own folder holds o
 | :--- | :--- | :--- |
 | Global | `~/.agents/AGENTS.md` | `~/.agents/skills` |
 | Each workspace | `<workspace>\AGENTS.md` | `<workspace>\.agents` |
+
+The global hub also holds the user's memory, `~/.agents/memory`. The global rules give agents its path, so it needs no pointer.
 
 A workspace's `.agents` folder holds `skills`, `.Plans`, `.Tasks` and `.Reports`. Its `CLAUDE.md` holds `@AGENTS.md`, and `.claude\skills` is a junction to `.agents\skills`.
 
@@ -40,7 +42,7 @@ A hard link breaks when a tool replaces a file instead of writing into it, as Cl
 
 ## Data flow
 
-![One run of sync.ps1: repair the pointers, mirror each real path into the repository, receive changes from GitHub and write them back, then with -Publish commit and push. -LinkOnly repairs pointers only; -Restore rebuilds a new machine.](images/sync.png)
+![One run of sync.ps1: repair the pointers, mirror each real path into the repository, receive changes from GitHub and write them back, then with -Publish commit and push. -LinkOnly repairs pointers only; -BackUpMemory pushes only the memory; -Restore rebuilds a new machine.](images/sync.png)
 
 | Direction | Paths | Mechanism |
 | :--- | :--- | :--- |
@@ -48,6 +50,7 @@ A hard link breaks when a tool replaces a file instead of writing into it, as Cl
 | Repository to machine, on a normal run | Files under `agents\` and `workspaces\` that new remote commits add, change or delete | `git fetch`, `git merge --ff-only`, then a copy back to the real location. |
 | Repository to machine, on restore | Every tracked path | `robocopy /E` for folders, `Copy-Item` for files. |
 | Repository to GitHub | The whole repository | `git add -A`, `git commit`, `git push` with `-Publish`. |
+| Repository to GitHub, at session start | `agents\memory` | `git commit` of that folder and `git push`, with `-BackUpMemory`. |
 
 `agents\` and `workspaces\` sync both ways. The agent folders (`claude\`, `codex\`, `antigravity\`) go one way, from the machine to the repository.
 
