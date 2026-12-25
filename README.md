@@ -1,13 +1,19 @@
 <p align="center"><img src=".images/banner.png" width="900" alt="dotagents: one set of rules and skills for every coding agent. A central ~/.agents hub joined to Claude Code, Codex and Antigravity."></p>
 
-# dotagents
+<h1 align="center">dotagents</h1>
 
-One set of rules and skills for Claude Code, Codex and Antigravity on Windows. You write each rule
-or skill once, every agent reads it, and a PowerShell script backs it all up to a private GitHub
-repository and rebuilds it on a new machine.
+<p align="center">Write a rule once, and Claude Code, Codex and Antigravity all follow it.<br>For Windows, backed up to a private GitHub repository of your own.</p>
 
-Without it, every agent wants its own rules file and skills folder. Copies drift, one agent quietly
-runs with no rules, and a new machine means starting over.
+Every new session started from zero, and everything I had taught the last one was gone. I kept typing the same
+corrections, to more than one agent, and one reinstall would have wiped out weeks of them.
+
+So I wrote it all down, once. Now every agent reads the same rules before my first message. They may look at production,
+but they need my permission to change anything in it. Every reply has to start with my name, which looks odd until you
+know why: when my name disappears, the conversation has grown so long that the agent is losing track of the rules.
+
+This is a copy of that setup for you to start from. It has the same scripts, with starter rules where mine would be. How
+I got here is in [Making my stuff mine](https://project-graphite.com/amr/blog/making-my-stuff-mine), and there's more on
+[project-graphite.com/dotagents](https://project-graphite.com/dotagents).
 
 ## What it does
 
@@ -122,20 +128,11 @@ works from any agent.
 | --- | --- |
 | [`sync.ps1`](sync.ps1) | The whole mechanism: pointers, mirror, two-way sync, restore |
 | [`dotagents.config.psd1`](dotagents.config.psd1) | Your workspaces and the third-party skills to keep out of the repo |
-| [`agents/`](agents) | Global rules (`AGENTS.md`) and skills |
+| [`agents/`](agents) | Starter rules (`AGENTS.md`) and [eleven skills](docs/reference/skills.md), from handing off jobs to building a slide deck |
 | [`workspaces/example/`](workspaces/example) | A workspace hub: rules, a saved-commands skill, a plan and a task record |
 | [`claude/`](claude) | `CLAUDE.md`, the session-start hook and the scripts for several Claude Code accounts |
 | [`codex/`](codex), [`antigravity/`](antigravity) | Config and hook templates, and setup notes |
-
-| Skill | What it does |
-| --- | --- |
-| [`dotagents`](agents/skills/dotagents/SKILL.md) | Teaches every agent how this setup works and how to sync and publish it |
-| [`delegate`](agents/skills/delegate/SKILL.md) | Hands a job to Codex, Antigravity or another Claude account, and reads any agent's past sessions |
-| [`backup`](agents/skills/backup/SKILL.md) | Zips a folder the repo does not mirror onto the repo's private GitHub releases, and restores it |
-| [`claude-accounts`](agents/skills/claude-accounts/SKILL.md) | Runs Claude Code under several logins that share one configuration |
-| [`presentations`](agents/skills/presentations/SKILL.md) | Builds, renders, diffs and checks a python-pptx deck without overwriting the user's PowerPoint edits |
-| [`documents`](agents/skills/documents/SKILL.md) | HTML to PDF, SVG to PNG and HTML to DOCX |
-| [`git`](agents/skills/git/SKILL.md), [`kubectl`](agents/skills/kubectl/SKILL.md), [`vscode`](agents/skills/vscode/SKILL.md), [`disk-cleanup`](agents/skills/disk-cleanup/SKILL.md), [`windows-power`](agents/skills/windows-power/SKILL.md) | Saved commands: one topic each, one line per command |
+| [`docs/`](docs/README.md) | Everything in detail, also on [project-graphite.com](https://project-graphite.com/projects/dotagents/docs) |
 
 ## Good to know
 
@@ -156,4 +153,4 @@ works from any agent.
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). Part of [Project Graphite](https://project-graphite.com).
