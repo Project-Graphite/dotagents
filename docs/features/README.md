@@ -1,6 +1,6 @@
 # Features
 
-This section describes each capability of dotagents: what it does, how it behaves and where it stops.
+Explore how dotagents syncs files, stores preferences and shares rules across agents.
 
 - [Sync](sync.md): repair of pointers, mirroring, receiving remote changes, publishing and restore.
 - [Rules and skills](rules-and-skills.md): adding a rule, a skill, a workspace, a pointer or a tracked path.

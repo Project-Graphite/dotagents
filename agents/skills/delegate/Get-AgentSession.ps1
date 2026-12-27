@@ -111,7 +111,7 @@ function Get-ResumeCommand {
 
 if ($Id) {
     $matched = @(Get-Session | Where-Object Id -like "$Id*")
-    if ($matched.Count -eq 0) { throw "No session id starts with $Id" }
+    if ($matched.Count -eq 0) { throw "No session ID starts with $Id. Check the ID and try again" }
     if ($matched.Count -gt 1) { throw "Several sessions start with ${Id}: $($matched.Id -join ', ')" }
     $session = $matched[0]
     $turns = @(Read-Session $session)

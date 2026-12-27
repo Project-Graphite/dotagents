@@ -9,14 +9,14 @@ $ErrorActionPreference = 'Stop'
 $dotagents = Join-Path $HOME 'dotagents'
 $origin = git -C $dotagents remote get-url origin
 if (-not $origin) {
-    throw "$dotagents has no origin remote to back up to"
+    throw "Set an origin remote for $dotagents before backing up"
 }
 $repositoryInfo = gh repo view $origin --json nameWithOwner,visibility | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) {
     throw "gh could not read the origin of $dotagents"
 }
 if ($repositoryInfo.visibility -ne 'PRIVATE') {
-    throw "$($repositoryInfo.nameWithOwner) is $($repositoryInfo.visibility.ToLower()); release files on it can be downloaded by anyone, so back up only to a private repo"
+    throw "$($repositoryInfo.nameWithOwner) is $($repositoryInfo.visibility.ToLower()). Anyone could download the release files. Use a private repository for backups"
 }
 $repository = $repositoryInfo.nameWithOwner
 $release = 'backups'
@@ -39,7 +39,7 @@ if ($Action -eq 'Save') {
     }
     $existing = Get-Backups | Where-Object { $_.name -eq "$Name.zip" }
     if ($existing -and $existing.label -ne $source.FullName) {
-        throw "The name $Name already holds a backup of $($existing.label); pass a different -Name"
+        throw "$Name already contains a backup of $($existing.label). Choose a different -Name"
     }
     $archive = Join-Path $env:TEMP "$Name.zip"
 
@@ -49,7 +49,7 @@ if ($Action -eq 'Save') {
     }
     if ((Get-Item $archive).Length -ge 2GB) {
         Remove-Item $archive
-        throw "$Name is 2 GB or more zipped, above GitHub's limit for one release file; back up its subfolders separately"
+        throw "The zip file for $Name is 2 GB or larger. GitHub requires a smaller release file. Back up subfolders separately"
     }
 
     if (-not (Test-BackupRelease)) {
@@ -57,7 +57,7 @@ if ($Action -eq 'Save') {
     }
     gh release upload $release "$archive#$($source.FullName)" -R $repository --clobber
     if ($LASTEXITCODE -ne 0) {
-        throw "Upload failed; the archive is still at $archive"
+        throw "Upload failed. Your archive is still at $archive"
     }
     Write-Output ("Backed up {0} as {1} ({2:N1} MB)" -f $source.FullName, $Name, ((Get-Item $archive).Length / 1MB))
     Remove-Item $archive

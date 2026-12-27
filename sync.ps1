@@ -126,7 +126,7 @@ function Receive-RemoteChanges {
     if ($hasLocalChanges) {
         git -C $PSScriptRoot -c core.safecrlf=false stash pop --quiet
         if ($LASTEXITCODE -ne 0) {
-            throw 'Local and remote changes conflict in the repo; resolve the conflicts there, then run sync.ps1 -Restore to write the result to the real locations'
+            throw 'Local and remote changes conflict in the repo. Resolve them there, then run sync.ps1 -Restore to apply the merged files'
         }
     }
     if ($mergeStatus -ne 0) {
@@ -184,7 +184,7 @@ function Publish-Memory {
     }
     git -C $PSScriptRoot push --quiet
     if ($LASTEXITCODE -ne 0) {
-        throw 'git push failed; the next session start tries again'
+        throw 'git push failed. The next session will retry automatically'
     }
     Write-Output 'Pushed the memory to GitHub'
 }

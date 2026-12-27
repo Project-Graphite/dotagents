@@ -34,9 +34,9 @@ What each target can do, by switch:
 | **Codex** | Read-only sandbox: its shell can read any file (`git log`, searches) and cannot write. Apps, plugins, hooks, saved command rules and every MCP server are off | Its shell and file tools write only in the working directory and the temp folder, so it can build and test there | The user's Codex config: MCP servers, plugins and hooks on. The sandbox still holds its shell; a connector acts wherever it acts |
 | **Antigravity** | Opens any file by path and searches the web. Writes, commands, image generation and MCP tool calls are refused, so it cannot list or search folders | Its file tools can write in the working directory and the temp folder. It can generate images, which land in its own folder under `~/.gemini`. No commands | Shell and MCP tools allowed, and with `-AllowEdits` its file tools write anywhere. Its shell can write, so read-only then rests on the instruction |
 
-### Limits
+### Notes
 
-- A headless Antigravity session cannot ask for permission, so it refuses what the switches do not allow. The answer names every refused action. A refusal can also end the job without an answer, which the script reports as a failed job that names the permission.
+- Headless Antigravity sessions cannot ask for permission. The answer lists blocked actions. If a refusal ends the job before it can answer, the script reports the missing permission.
 - Only Antigravity CLI sessions resume with `-ResumeSessionId`. Antigravity app sessions are reopened in the app. Its transcripts do not record a working directory.
 - A job spends the target's usage.
 - A Claude account that is not logged in stops the job with a message that names `claude-as <Name>` and `/login`.

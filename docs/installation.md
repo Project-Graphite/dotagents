@@ -80,7 +80,7 @@ The template's own later changes are not merged by the script. Copy them into th
 
 ## Uninstall
 
-The script has no uninstall command. To remove the setup, delete the junctions and hard links it created, then the hub folders:
+To uninstall, remove the junctions, hard links and session-start hooks:
 
 | Remove | Path |
 | :--- | :--- |

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page lists the failures that dotagents scripts report, with the cause and the resolution of each.
+Find the message from your script, then check the cause and follow the steps to fix it.
 
 ## Sync
 
@@ -21,7 +21,7 @@ This page lists the failures that dotagents scripts report, with the cause and t
 
 | Symptom | Cause | Resolution |
 | :--- | :--- | :--- |
-| `This session is itself a delegated job, and a delegated job cannot delegate again` | `AGENT_DELEGATED_JOB` is set. | Do the work in the delegated session. |
+| `Delegated sessions cannot delegate another job` | `AGENT_DELEGATED_JOB` is set. | Complete the work in the current session. |
 | `The <Account> account is not logged in. Run 'claude-as <Account>' and /login once.` | The profile has no `.credentials.json`. | Run the command and log in. |
 | `No Claude account profile at <path>` | No folder with that name under `~/.claude-profiles`. | Create the folder and run `Sync-ClaudeAccounts.ps1`. |
 | `The Codex CLI is neither on the PATH nor in the VS Code extension folder` | `codex` is not found. | Install Codex, or put it on the `PATH`. |
@@ -40,7 +40,7 @@ This page lists the failures that dotagents scripts report, with the cause and t
 
 | Symptom | Cause | Resolution |
 | :--- | :--- | :--- |
-| `<repo> is public; release files on it can be downloaded by anyone, so back up only to a private repo` | The `origin` of `~/dotagents` is not private. | Use a private repository. |
+| `<repo> is public. Anyone could download the release files. Use a private repository for backups` | The `origin` of `~/dotagents` is not private. | Use a private repository. |
 | `gh could not read the origin of <path>` | `gh` is not signed in or cannot see the repository. | Run `gh auth status`. |
-| `The name <name> already holds a backup of <path>` | Two folders share a derived name. | Pass `-Name`. |
-| `<name> is 2 GB or more zipped` | The zip exceeds GitHub's limit for a release file. | Back up subfolders separately. |
+| `<name> already contains a backup of <path>` | Two folders share a derived name. | Choose a different `-Name`. |
+| `The zip file for <name> is 2 GB or larger` | The archive reaches or exceeds the release file size limit. | Back up subfolders separately. |

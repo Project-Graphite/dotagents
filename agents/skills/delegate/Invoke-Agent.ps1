@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if ($env:AGENT_DELEGATED_JOB) {
-    throw 'This session is itself a delegated job, and a delegated job cannot delegate again'
+    throw 'Delegated sessions cannot delegate another job'
 }
 
 $folder = (Resolve-Path -LiteralPath $WorkingDirectory).Path -replace '\\', '/'
@@ -211,7 +211,7 @@ try {
                 $result += "`n`nRefused because this job's switches do not give that permission: $refused"
             }
             elseif ($refused) {
-                $result = "Antigravity ended the job without an answer, because a call needed a permission this job's switches do not give: $refused. Add -AllowEdits or -OwnSetup if the job needs it."
+                $result = "Antigravity stopped without an answer. Permission denied: $refused. Use -AllowEdits or -OwnSetup only if the job needs that access."
                 $failed = $true
             }
             $session = $response.conversation_id

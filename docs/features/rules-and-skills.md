@@ -1,6 +1,6 @@
 # Rules and skills
 
-Rules and skills are the main content of a hub: `AGENTS.md` files that state how agents behave, and skill folders that give agents saved commands and procedures.
+The hub stores rules in `AGENTS.md` and reusable commands and procedures in skill folders.
 
 ## Rules
 

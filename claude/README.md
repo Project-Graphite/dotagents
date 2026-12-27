@@ -1,9 +1,8 @@
 # Claude Code: several accounts, one configuration
 
-This folder mirrors `~/.claude`. It also carries a setup that lets several Claude Code logins share
-one configuration on a Windows machine: the same rules, settings, skills, plugins and chat history,
-with only the login differing per account. With one account, you still want the session-start hook,
-because it repairs the hub's pointers.
+This folder mirrors `~/.claude`. On Windows, multiple Claude Code accounts can share rules, settings, skills, plugins and chat history while keeping separate logins.
+
+Keep the session-start hook even with one account. It repairs links to the hub.
 
 The rules and skills themselves live in the shared hub, `~/.agents`, which Codex and Antigravity
 read too: `~/.claude/CLAUDE.md` only imports `~/.agents/AGENTS.md`, and `~/.claude/skills` is a
@@ -22,11 +21,7 @@ other account is a folder under `~/.claude-profiles` that holds its login and li
 | Every other folder in a profile | Junction to the same folder in `~/.claude` |
 | `CLAUDE.md`, `settings.json`, `history.jsonl`, `keybindings.json` in a profile | Hard link to the file in `~/.claude` |
 
-- `scripts\Sync-ClaudeAccounts.ps1` creates and repairs the links, merges anything an account
-  wrote into its own folder back into `~/.claude` (newest file wins), copies the main account's
-  user-level MCP servers into each profile, and runs `~/dotagents/sync.ps1 -BackUpMemory`, which
-  repairs the pointers and pushes the memory. The `SessionStart` hook in `settings.example.json`
-  runs it at the start of every session.
+- At each session start, the `SessionStart` hook in `settings.example.json` runs `scripts\Sync-ClaudeAccounts.ps1`. It repairs links, merges account files into `~/.claude` (newest wins) and copies the main account's user-level MCP servers to each profile. It then runs `~/dotagents/sync.ps1 -BackUpMemory` to repair pointers and push memory.
 - `scripts\claude-accounts.ps1` defines `claude-as`, one `claude-<name>` shortcut per profile
   folder, and `cc-switch` for VS Code.
 - The `delegate` skill lets a session hand a job to another account, or to Codex or Antigravity.
@@ -80,11 +75,7 @@ Needs PowerShell 7 (`pwsh`) and Claude Code; the commands you type also work in 
 
 ## Things to know
 
-- **Shared files can drift for a short time.** Symbolic links need admin rights on Windows, so the
-  shared files are hard links. A tool that replaces a file instead of editing it in place (Claude
-  Code does this when it writes `settings.json`) leaves the other accounts on the old copy. The
-  sync repairs it at the next session start, and `claude-as` and hand-offs run the sync before
-  they launch.
+- **Shared files use hard links.** Replacing a file, as Claude Code does with `settings.json`, can leave other accounts on an older copy. Sync repairs the links at the next session start. `claude-as` and hand-offs also sync before launch.
 - **The default model is shared.** `"model"` in `~/.claude\settings.json` applies to every account,
   and `/model` in any session rewrites it for all of them. Pick a model every account may use: an
   account that cannot use the shared default fails at startup.

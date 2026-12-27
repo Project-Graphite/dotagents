@@ -42,6 +42,6 @@ function cc-switch {
     $variables = @((ConvertFrom-Json $match.Value) | Where-Object { $_.name -ne 'CLAUDE_CONFIG_DIR' })
     if ($directory) { $variables += [pscustomobject]@{ name = 'CLAUDE_CONFIG_DIR'; value = $directory } }
     [System.IO.File]::WriteAllText($settingsPath, $text.Remove($match.Index, $match.Length).Insert($match.Index, (ConvertTo-Json -InputObject $variables -Compress)))
-    Write-Host "VS Code Claude Code now uses the $Account account." -ForegroundColor Green
+    Write-Host "Claude Code in VS Code now uses the $Account account." -ForegroundColor Green
     Write-Host 'Reload VS Code (Ctrl+Shift+P -> Developer: Reload Window) to apply.' -ForegroundColor Yellow
 }

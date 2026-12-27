@@ -1,6 +1,6 @@
 # Sync
 
-Sync is the behaviour of `sync.ps1`, which connects every agent to the hubs, mirrors the hubs into the repository, and exchanges changes with GitHub.
+`sync.ps1` links agents to the hubs, mirrors the hubs into the repository and syncs changes with GitHub.
 
 ## Modes
 
@@ -24,13 +24,17 @@ Sync is the behaviour of `sync.ps1`, which connects every agent to the hubs, mir
 
 ## Memory backup
 
-`-BackUpMemory` copies `~/.agents/memory` into `agents\memory`, commits that folder as `Update memory` and pushes. Other changes in the repository stay uncommitted. It ends without network access when the memory has not changed, and does nothing when `~/.agents/memory` does not exist.
+`-BackUpMemory` copies `~/.agents/memory` to `agents\memory`, commits that folder as `Update memory` and pushes it. Other changes stay uncommitted.
+
+If memory is unchanged, the script skips network access. If `~/.agents/memory` is missing, it does nothing.
 
 It stops without committing when GitHub cannot be reached, when origin has newer commits, or when the repository has unpushed commits outside the memory. The entries stay on the machine and the next session start tries again.
 
 ## Restore
 
-`-Restore` copies folders with `robocopy /E`, which adds and overwrites files and removes none. Where both a hub file and its pointer exist as separate files, the pointer is deleted first so the hard link can be created. The run ends after the pointers are connected. It does not mirror, fetch or publish.
+`-Restore` uses `robocopy /E` to add and overwrite files. It keeps extra files. If a pointer and its hub file exist as separate files, the script deletes the pointer before creating the hard link.
+
+The script stops after reconnecting pointers. It skips mirroring, fetching and publishing.
 
 ## Safety checks
 

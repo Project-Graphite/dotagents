@@ -40,4 +40,4 @@ The `Quality` workflow runs on pull requests and on pushes to `main`, on `window
 | `quality` | For each folder in `agents/skills` and `workspaces/*/.agents/skills`, requires a `SKILL.md` with frontmatter whose `name` equals the folder name and whose `description` is not empty. |
 | `secrets` | Runs the reusable Gitleaks workflow of the organisation. |
 
-The repository has no test suite. `.gitattributes` sets `text=auto eol=lf` and marks `*.png`, `*.jpg` and `*.ico` as binary. `.github/` is owned by `@project-graphite/maintainers`.
+`.gitattributes` sets `text=auto eol=lf` and marks `*.png`, `*.jpg` and `*.ico` as binary. `.github/` is owned by `@project-graphite/maintainers`.
