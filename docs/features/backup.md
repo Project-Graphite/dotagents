@@ -1,6 +1,6 @@
 # Backup
 
-The `backup` skill saves a folder that the repository does not mirror as a zip file on the `backups` release of the repository that `~/dotagents` pushes to.
+Use the `backup` skill for folders outside the sync list. It saves each folder as a zip file in the `backups` release of the GitHub repository linked to `~/dotagents`.
 
 ## Behaviour
 
@@ -19,6 +19,8 @@ The skill's instructions tell the agent to look through the folder for secrets b
 
 ## Restore
 
-`Restore` downloads the zip and extracts it into the parent of the labelled folder. Files with the same name are overwritten and other files are left alone. Without `-Name`, every backup is restored, which is the step to run after a reinstall once `sync.ps1 -Restore` has finished.
+`Restore` extracts each zip into the labelled folder's parent. It overwrites files with matching names and leaves other files untouched.
+
+Omitting `-Name` restores every backup. After a reinstall, run this step after `sync.ps1 -Restore` finishes.
 
 Parameters are in [Skill scripts](../reference/skill-scripts.md).

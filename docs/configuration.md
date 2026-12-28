@@ -1,6 +1,6 @@
 # Configuration
 
-This page lists every setting and file that controls dotagents: the configuration file read by `sync.ps1`, the files each agent reads, and the hook templates.
+Configure `sync.ps1`, the files each agent reads and the session hooks.
 
 ## dotagents.config.psd1
 

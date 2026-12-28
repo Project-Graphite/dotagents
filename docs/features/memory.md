@@ -1,6 +1,6 @@
 # Memory
 
-The memory is a folder of short notes on what the user liked, disliked and turned down. Every agent reads the same notes, and they are backed up to the private repository on their own.
+All agents share short notes about your preferences and rejected ideas. Session-start hooks automatically back up these notes to your private repository.
 
 ## Preferences, not rules
 
@@ -42,11 +42,11 @@ The verdict is `Likes`, `Dislikes`, `Rejected` or `Fact`. `INDEX.md` holds the f
 | Back up | Each session-start hook runs `sync.ps1 -BackUpMemory`, which commits and pushes `agents/memory` alone. See [Sync](sync.md). |
 | Sweep | The `memory-sweep` skill lists past messages that read like a reaction. Approved ones are saved. |
 
-## Limits
+## Notes
 
-- Saving rests on the agent following the rule. The sweep exists for what it misses.
+- Use a memory sweep to review feedback an agent missed.
 - The word list in `Get-Reactions.ps1` is English.
 - Codex writes to the memory only with the `writable_roots` entry from `codex/config.example.toml`. See [Configuration](../configuration.md).
-- A push happens at the next session start, not at the moment an entry is saved.
+- Session-start hooks push saved entries at the start of the next session.
 
 Parameters are in [Skill scripts](../reference/skill-scripts.md).

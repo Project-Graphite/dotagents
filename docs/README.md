@@ -1,6 +1,6 @@
 # dotagents
 
-dotagents is a template that keeps one set of rules and skills for Claude Code, Codex and Antigravity on Windows, mirrors it to a private GitHub repository with a PowerShell script, and rebuilds it on a new machine.
+Use dotagents to share rules and skills across Claude Code, Codex and Antigravity on Windows. A PowerShell script syncs your setup with a private GitHub repository and restores it on a new machine.
 
 ## Capabilities
 

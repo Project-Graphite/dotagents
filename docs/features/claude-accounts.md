@@ -29,7 +29,7 @@ Any folder under `~/.claude-profiles` is an account. No further configuration is
 
 A folder that is in use and cannot be renamed is reported as `still separate (in use, retried next session)` and is retried at the next session.
 
-## Limits
+## Notes
 
 | Limit | Detail |
 | :--- | :--- |

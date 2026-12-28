@@ -1,6 +1,6 @@
 # Architecture
 
-This page describes the components of dotagents, how an agent reaches a hub, how data moves between the machine and GitHub, and where each piece is stored.
+See where dotagents stores files, how agents reach the hub and how changes sync with GitHub.
 
 ## Components
 

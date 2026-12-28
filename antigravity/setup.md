@@ -1,9 +1,9 @@
 # Antigravity setup
 
-Antigravity loads global rules through `~/.gemini/AGENTS.md`, a hard link to `~/.agents/AGENTS.md`,
-and global skills through `~/.gemini/config/skills`, a junction to `~/.agents/skills`.
-`sync.ps1 -LinkOnly` creates both once `~/.gemini` exists, so start Antigravity once before the
-first sync.
+Start Antigravity once to create `~/.gemini`. Run `sync.ps1 -LinkOnly` to create both links.
+
+- `~/.gemini/AGENTS.md` is a hard link to `~/.agents/AGENTS.md`.
+- `~/.gemini/config/skills` is a junction to `~/.agents/skills`.
 
 Like Codex, it reads `AGENTS.md` and `.agents/skills` only up to a repository's root; the global
 rules tell it to read the workspace root's as well.

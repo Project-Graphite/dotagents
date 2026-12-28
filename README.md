@@ -4,12 +4,7 @@
 
 <p align="center">Write a rule once, and Claude Code, Codex and Antigravity all follow it.<br>For Windows, backed up to a private GitHub repository of your own.</p>
 
-Every new session started from zero, and everything I had taught the last one was gone. I kept typing the same
-corrections, to more than one agent, and one reinstall would have wiped out weeks of them.
-
-So I wrote it all down, once. Now every agent reads the same rules before my first message. They may look at production,
-but they need my permission to change anything in it. Every reply has to start with my name, which looks odd until you
-know why: when my name disappears, the conversation has grown so long that the agent is losing track of the rules.
+I kept repeating the same instructions across coding agents. Now they all read one set of rules before my first message. For example, they can inspect production but need my permission to change it.
 
 This is a copy of that setup for you to start from. It has the same scripts, with starter rules where mine would be. How
 I got here is in [Making my stuff mine](https://project-graphite.com/amr/blog/making-my-stuff-mine), and there's more on
@@ -21,8 +16,7 @@ I got here is in [Making my stuff mine](https://project-graphite.com/amr/blog/ma
   through pointers: an import, hard links or junctions.
 - Keeps a hub per **workspace**, a folder that holds several repositories, so plans and task records
   that span them have one home.
-- Keeps a **memory** of what you liked, disliked and turned down, so the next agent does not offer you
-  the thing you already rejected.
+- Shares a **memory** of your preferences and rejected ideas across agents.
 - Mirrors the hubs to a private GitHub repository, pulls changes from your other machines and
   rebuilds everything after a reinstall.
 - Lets agents hand work to each other and read each other's past sessions.
@@ -68,10 +62,9 @@ Needs Windows 11, Git, the GitHub CLI (`gh`), PowerShell 7 and at least one of t
    )
    ```
 
-4. **Keep what you have.** The next step overwrites `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md`,
-   skills of the same name and each workspace's `AGENTS.md`. Move your existing rules into
-   `agents\AGENTS.md` and your skills into `agents\skills` in the repo first, then delete the old
-   `~/.claude/skills` and `~/.gemini/config/skills` folders so they can become junctions.
+4. **Protect your existing files.** The next step overwrites `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md`, skills with matching names and each workspace's `AGENTS.md`.
+   - First, move your rules into `agents\AGENTS.md` and your skills into `agents\skills` in the repository.
+   - Then delete the old `~/.claude/skills` and `~/.gemini/config/skills` folders so the script can replace them with junctions.
 
 5. **Restore and link.** This writes every file from the repo to its real location and prints a
    `Linked` line per pointer.
@@ -118,27 +111,19 @@ status, scans the changes for secrets and publishes.
 
 ## It remembers what you liked
 
-Rules are for what must always hold. Taste is softer: you hated that sidebar, you liked that tone, you
-said no to that library. The memory in `~/.agents/memory` keeps those, one line each, in your own words
-and with the date.
+Rules set requirements. Memory records preferences, such as a design you liked or a library you rejected. Each entry in `~/.agents/memory` uses your own words and includes the date.
 
-Say what you think of a result and the agent saves it. Before the next design, text or plan it reads a
-short index and opens only the files that match the task, so the memory can grow without filling the
-conversation. Your current request and your rules always win over it.
+When you give feedback, the agent saves it. Before starting a design, text or plan, it checks the index and reads only relevant notes. Your current request and rules take priority.
 
-Each session start pushes the memory to your repository and nothing else. Ask for a "memory sweep" and
-the agent looks through your past sessions for reactions nobody saved, then shows you the list before
-it keeps any. More in [Memory](docs/features/memory.md).
+Session-start hooks automatically push only your memory to the repository. Ask for a "memory sweep" to review feedback from past sessions before saving any missed preferences. See [Memory](docs/features/memory.md).
 
 ## Agents working with agents
 
 <p align="center"><img src=".images/delegate.png" width="900" alt="Any agent session writes a prompt file and runs Invoke-Agent.ps1, which starts Codex, Antigravity or Claude Code headless, read-only unless -AllowEdits, and returns the answer with a session id. Get-AgentSession.ps1 lists and reads every agent's transcripts."></p>
 
-The `delegate` skill lets any agent hand a job to another one as a headless session: a second
-opinion from Codex, a design pass from Antigravity, or a long job on a second Claude account. Jobs
-are read-only unless the user asks for edits, cannot delegate again, and come back with a session id
-for follow-ups. The same skill reads every agent's transcripts, so "continue what Codex was doing"
-works from any agent.
+Use `delegate` to ask another agent for a second opinion, a design review or a longer task. Jobs run without a window, default to read-only access and cannot delegate again.
+
+Use the returned session id for follow-ups. The skill can also read transcripts so another agent can continue the work.
 
 ## What is in the repo
 
@@ -160,16 +145,16 @@ works from any agent.
   copy into the hub and links again, and each agent does the same from a session-start hook.
 - **Nothing is deleted by mistake.** The sync refuses to run when a source folder is missing,
   because the mirror of a missing folder would be deleted and pushed.
-- **The memory pushes itself.** Every other change waits for `-Publish`, but the session-start hooks
-  commit and push `agents/memory`. Keep the repository private.
+- **Memory backs up automatically.** Every other change waits for `-Publish`, while the session-start
+  hooks commit and push `agents/memory` automatically. Keep the repository private.
 - **Credentials stay on the machine.** Logins, `config.toml`, MCP tokens, transcripts, caches and
   `settings.local.json` are never mirrored. `~/.claude/settings.json` is, so keep keys out of its
   `env` block.
 - **Backups go to a private repository only.** The `backup` script refuses a public one, whose
   release files anyone can download.
 - **Transcript formats change.** `Get-AgentSession.ps1` reads each agent's own undocumented format
-  and may need an update after an agent update. A headless Antigravity session cannot run shell
-  commands or ask for permission.
+  and may need an update after an agent update. A headless Antigravity session cannot prompt for
+  permission and only runs shell commands with `-OwnSetup`.
 
 ## Licence
 
