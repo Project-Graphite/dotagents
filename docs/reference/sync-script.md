@@ -58,6 +58,7 @@ Destinations are relative to the repository. Destinations under `agents\` and `w
 | `<Root>\.agents\.Plans` | `workspaces\<Name>\.agents\.Plans` | Per workspace |
 | `<Root>\.agents\.Tasks` | `workspaces\<Name>\.agents\.Tasks` | Per workspace |
 | `<Root>\.agents\.Reports` | `workspaces\<Name>\.agents\.Reports` | Per workspace. `raw` and `__pycache__` are excluded. |
+| `<Root>\.agents\.R&D` | `workspaces\<Name>\.agents\.R&D` | Per workspace |
 | `<Root>\.Archive\.agents\.Plans` | `workspaces\<Name>\.Archive\.agents\.Plans` | Per workspace |
 | `<Root>\.Archive\.agents\.Tasks` | `workspaces\<Name>\.Archive\.agents\.Tasks` | Per workspace |
 | `<Root>\.Archive\.agents\.Reports` | `workspaces\<Name>\.Archive\.agents\.Reports` | Per workspace |

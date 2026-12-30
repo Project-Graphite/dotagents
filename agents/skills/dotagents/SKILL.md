@@ -44,8 +44,8 @@ hook, which does the same repair and then pushes the memory.
 - `agents/`: `~/.agents`, that is `AGENTS.md`, `memory` and the skills written here. Installed third-party skills
   are named in `InstalledSkills` in `dotagents.config.psd1` and stay out of the repo.
 - `workspaces/<name>/`: one per entry in `Workspaces` in `dotagents.config.psd1`: the workspace's
-  `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, the `.agents` skills, plans, tasks and reports,
-  and the archived records under `.Archive\.agents`.
+  `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, the `.agents` skills, plans, tasks, reports and
+  research (`.R&D`), and the archived plans, tasks and reports under `.Archive\.agents`.
 - `claude/`, `codex/`, `antigravity/`: only what that one agent reads: settings, scripts, hooks and
   setup notes.
 

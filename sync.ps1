@@ -49,6 +49,7 @@ foreach ($workspace in $config.Workspaces) {
         @{ Source = "$root\.agents\.Plans";           Destination = "$mirror\.agents\.Plans" }
         @{ Source = "$root\.agents\.Tasks";           Destination = "$mirror\.agents\.Tasks" }
         @{ Source = "$root\.agents\.Reports";         Destination = "$mirror\.agents\.Reports"; ExcludedDirectories = @('raw', '__pycache__') }
+        @{ Source = "$root\.agents\.R&D";             Destination = "$mirror\.agents\.R&D" }
         @{ Source = "$root\.Archive\.agents\.Plans";  Destination = "$mirror\.Archive\.agents\.Plans" }
         @{ Source = "$root\.Archive\.agents\.Tasks";  Destination = "$mirror\.Archive\.agents\.Tasks" }
         @{ Source = "$root\.Archive\.agents\.Reports"; Destination = "$mirror\.Archive\.agents\.Reports" }

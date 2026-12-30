@@ -28,7 +28,7 @@ Each scope has one hub. Every agent reads the hub, an agent's own folder holds o
 
 The global hub also holds the user's memory, `~/.agents/memory`. The global rules give agents its path, so it needs no pointer.
 
-A workspace's `.agents` folder holds `skills`, `.Plans`, `.Tasks` and `.Reports`. Its `CLAUDE.md` holds `@AGENTS.md`, and `.claude\skills` is a junction to `.agents\skills`.
+A workspace's `.agents` folder holds `skills`, `.Plans`, `.Tasks`, `.Reports` and `.R&D`. Its `CLAUDE.md` holds `@AGENTS.md`, and `.claude\skills` is a junction to `.agents\skills`.
 
 ## Pointers
 

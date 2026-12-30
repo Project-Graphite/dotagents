@@ -267,9 +267,9 @@ folder holds only pointers into it.
   `name` and `description` frontmatter. Every agent loads that folder; `~/.claude/skills` is a
   junction to it.
 - A workspace keeps its rules in `AGENTS.md` at its root, and its skills and records in `.agents`:
-  `skills`, `.Plans`, `.Tasks` and `.Reports`. A `CLAUDE.md` holds only `@AGENTS.md`, and `.claude`
-  holds only Claude Code's own settings plus junctions into `.agents`. Read and write through
-  `.agents`, never through `.claude`.
+  `skills`, `.Plans`, `.Tasks`, `.Reports` and `.R&D`. A `CLAUDE.md` holds only `@AGENTS.md`, and
+  `.claude` holds only Claude Code's own settings plus junctions into `.agents`. Read and write
+  through `.agents`, never through `.claude`.
 - Look for `AGENTS.md` and `.agents/skills` from the working directory up to the workspace root
   and follow every one found, including above a repository's own root, where an agent does not
   load them by itself.
@@ -323,6 +323,8 @@ assumed feature as if it existed; check the claim against the code before writin
   `<workspace>\.agents`, not inside an individual repository.
 - Save plans, written or reviewed, to `.agents/.Plans/YYYY-MM-DD-topic` there, in the format the
   plan needs, using a sortable kebab-case topic.
+- Save research into whether and how something could be done, such as a new integration, to
+  `.agents/.R&D/YYYY-MM-DD-topic` there, not to `.Plans`.
 - Record completed tasks in `.agents/.Tasks/YYYY-MM-DD-topic.md` there, with the outcome rather than
   a blow-by-blow log.
 - When a topic already has a task record, consolidate it into `topic.md` with newest dated sections

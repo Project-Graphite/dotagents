@@ -44,6 +44,7 @@ Add the installed skill's folder name to `InstalledSkills` in `dotagents.config.
 | `.Plans` | Plans, named `YYYY-MM-DD-topic`. |
 | `.Tasks` | Task records, named `YYYY-MM-DD-topic.md`. |
 | `.Reports` | Reports. Folders named `raw` and `__pycache__` are not mirrored. |
+| `.R&D` | Research into whether and how something could be done, named `YYYY-MM-DD-topic`. |
 
 The `.Archive\.agents` folders for plans, tasks and reports are mirrored as well.
 

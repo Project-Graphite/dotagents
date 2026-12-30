@@ -72,7 +72,7 @@
     <text x="440" y="454" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">AGENTS.md</text>
     <text x="560" y="454" fill="#9495A0" font-size="12.5">rules for every repository below</text>
     <text x="440" y="478" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">.agents\</text>
-    <text x="560" y="478" fill="#9495A0" font-size="12.5">skills  .Plans  .Tasks  .Reports</text>
+    <text x="560" y="478" fill="#9495A0" font-size="12.5">skills  .Plans  .Tasks  .Reports  .R&amp;D</text>
     <text x="440" y="502" fill="#EFEFF2" font-size="13.5" font-family="Consolas, monospace">repos\</text>
     <text x="560" y="502" fill="#9495A0" font-size="12.5">your code; agents read the hub above them</text>
   </g>
