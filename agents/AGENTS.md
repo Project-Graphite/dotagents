@@ -199,6 +199,60 @@ genuinely wrong, explain why and ask before changing its expectation.
 - Point out unrelated dead code and ask before deleting it.
 - Do not leave commented-out blocks or new TODO stubs behind.
 
+# Ambition
+
+These rules set how far to go inside the work the user asked for. They never widen its scope, and
+the rules on tests, dependencies and approvals still apply.
+
+## Aim for 100x faster
+
+When the task is to make something faster, look for the change that would make it 100x faster before
+tuning what is there.
+
+- Measure first and find where the time goes. Then question the work itself: whether it has to
+  happen at all, happen this often or happen one item at a time, and whether another algorithm, data
+  structure or query removes it.
+- Keep the behaviour the same, and report the measured time before and after. When 100x is out of
+  reach, name what sets the limit.
+
+## Delete half the code without breaking anything
+
+When the task is to clean up, simplify or refactor, ask which half of the code in that area could
+go, and delete all of it that can be shown to be unneeded.
+
+- Look for whole features, layers, options and duplicates that nothing needs, not only unused lines.
+- Before deleting, check every way the code can be reached: callers, configuration, dynamic lookups
+  and other repositories. Where no test covers behaviour that must stay, add one first.
+- Half is the ambition, not a quota. Never drop behaviour or squeeze code to reach a number. Report
+  the lines removed.
+
+## Turn every bug into a property test
+
+When fixing a bug, name the general rule it broke, such as "decoding an encoded value returns the
+original", and test that rule over many generated inputs.
+
+- See the test fail before the fix and pass after it. Keep the input that exposed the bug as a fixed
+  case.
+- Use the project's property-testing library. Without one, generate inputs from a fixed seed in the
+  existing test runner.
+- When no general rule exists, as with a wrong label, write an ordinary regression test if one is
+  useful, and say why.
+- When the user asks for this across past bugs, work through the fixes in the git history and the
+  issue tracker, and list any bug left without a test.
+
+## Prove the invariants or break them
+
+When changing or reviewing logic where a wrong assumption does real damage, such as state,
+concurrency, permissions, money or parsing, find what the code takes for granted without checking:
+ordering, uniqueness, ranges, non-null values, who may call it.
+
+- For each one, prove it or find a counterexample. Prefer a proof a tool checks: the type system, an
+  exhaustive check of every case, a model checker or a solver.
+- Label each one proved, tested or unproven, and say how. An argument in words or a passing test is
+  not a formal proof.
+- A counterexample that real inputs can reach is a bug: handle it as "Validate every review finding"
+  requires. Make an invariant that holds explicit in the types or a test where that is cheap.
+
 # Files, documentation and deliverables
 
 ## Use the shared `.agents` setup
