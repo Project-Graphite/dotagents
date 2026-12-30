@@ -91,7 +91,7 @@ $hubServersJson = "$(if ($null -ne $hubServers) { $hubServers.ToJsonString() })"
 
 foreach ($profileDirectory in Get-ChildItem -LiteralPath $profilesRoot -Directory -ErrorAction Ignore) {
     $names = @(Get-ChildItem -LiteralPath $hub, $profileDirectory.FullName -Directory -Force).Name |
-        Where-Object { $_ -notin $perAccountDirectories -and $_ -notlike '*.merging' } |
+        Where-Object { $_ -notin $perAccountDirectories -and $_ -notlike '*.merging' -and $_ -notlike '*.lock' } |
         Sort-Object -Unique
     foreach ($name in $names) { Sync-Directory $profileDirectory.FullName $name }
     foreach ($name in $sharedFiles) { Sync-File $profileDirectory.FullName $name }

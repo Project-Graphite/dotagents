@@ -115,7 +115,7 @@ Rules set requirements. Memory records preferences, such as a design you liked o
 
 When you give feedback, the agent saves it. Before starting a design, text or plan, it checks the index and reads only relevant notes. Your current request and rules take priority.
 
-Session-start hooks automatically push only your memory to the repository. Ask for a "memory sweep" to review feedback from past sessions before saving any missed preferences. See [Memory](docs/features/memory.md).
+Session-start hooks automatically push only your memory to the repository. Ask for a "memory sweep" to save preferences that past sessions missed. See [Memory](docs/features/memory.md).
 
 ## Agents working with agents
 

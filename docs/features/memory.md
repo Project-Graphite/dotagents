@@ -38,9 +38,9 @@ The verdict is `Likes`, `Dislikes`, `Rejected` or `Fact`. `INDEX.md` holds the f
 | Step | Detail |
 | :--- | :--- |
 | Read | Before work the user will judge by taste, the agent reads `INDEX.md` and opens the files that match. |
-| Save | When the user reacts to a result or turns an idea down, the agent saves the entry and says so in one line. |
+| Save | When the user says what they like, dislike or turn down, the agent saves the entry without asking and says so in one line. |
 | Back up | Each session-start hook runs `sync.ps1 -BackUpMemory`, which commits and pushes `agents/memory` alone. See [Sync](sync.md). |
-| Sweep | The `memory-sweep` skill lists past messages that read like a reaction. Approved ones are saved. |
+| Sweep | The `memory-sweep` skill lists past messages that read like a reaction. The agent drops false matches, saves the rest and lists what it added. |
 
 ## Notes
 

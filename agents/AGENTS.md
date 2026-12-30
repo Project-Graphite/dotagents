@@ -284,11 +284,12 @@ folder holds only pointers into it.
 `~/.agents/memory` holds what the user liked, disliked and turned down. These are preferences, not
 rules: the user's current request, the `AGENTS.md` files and the skills all win over them.
 
-- Before making something the user will judge by taste, such as a design, a text, a feature's
-  behaviour or a plan, read its `INDEX.md` and open only the files that match the task. Skip it for
-  other work.
-- When the user reacts to a result or turns an idea down, save it there straight away in the format
-  `INDEX.md` gives, and say so in one line of the reply. A delegated job reads the memory and never
+- Before making something the user will judge by taste, such as a design, a text, code, a
+  feature's behaviour or a plan, read its `INDEX.md` and open only the files that match the task.
+  Skip it for other work.
+- Whenever the user says what they like, dislike, prefer or turn down, even in passing, save it
+  there straight away in the format `INDEX.md` gives. Never ask first or wait to be told; one short
+  line at the end of the reply says what was saved. A delegated job reads the memory and never
   writes to it.
 - Keep it the only memory: do not save preferences in an agent's own memory. Every session start
   pushes it to GitHub, so never commit it by hand.

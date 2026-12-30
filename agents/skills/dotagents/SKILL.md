@@ -98,5 +98,7 @@ repo to its real location, overwriting what is there, then create the pointers.
 - To track another path, add a `Source` / `Destination` pair to `$trackedPaths`; add
   `ExcludedDirectories` to skip subfolders. A destination under `agents\` or `workspaces\` syncs
   both ways.
+- Moving a tracked folder needs its new path in `$trackedPaths` in the same change, or the next sync
+  deletes its mirror.
 - Credentials, `config.toml`, MCP tokens, transcripts, caches and `settings.local.json` stay
   untracked.

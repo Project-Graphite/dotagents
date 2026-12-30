@@ -1,6 +1,6 @@
 ---
 name: memory-sweep
-description: "Find likes, dislikes and rejected ideas that the user said in past Claude Code, Codex and Antigravity sessions but no agent saved, and add the approved ones to ~/.agents/memory. Use when the user asks for a memory sweep, asks what the memory missed, or asks to tidy the memory."
+description: "Find likes, dislikes and rejected ideas that the user said in past Claude Code, Codex and Antigravity sessions but no agent saved, and add them to ~/.agents/memory. Use when the user asks for a memory sweep, asks what the memory missed, or asks to tidy the memory."
 ---
 
 # memory-sweep
@@ -35,6 +35,6 @@ Commit and push only the memory. Every session start runs it, so it is needed on
 1. Run the first command. Drop false matches, such as a question or a bug report, and anything the
    memory, the `AGENTS.md` files or a skill already says.
 2. Write each remaining line as an entry in the `INDEX.md` format, grouped by file.
-3. Show the user the list and save only what they approve.
+3. Save them without asking, then list in the reply what was added.
 4. Set `Last sweep` to today, and check that every file is in the `INDEX.md` table and has at most
    40 entries.
